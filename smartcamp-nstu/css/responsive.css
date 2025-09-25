@@ -1,0 +1,107 @@
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .nstu-logo {
+        height: 60px;
+    }
+    
+    .login-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    
+    .schedule-table {
+        font-size: 0.85rem;
+    }
+    
+    .routine-table {
+        font-size: 0.8rem;
+        min-width: 1200px; /* Ensure table maintains structure */
+    }
+    
+    .routine-table th,
+    .routine-table td {
+        padding: 0.5rem 0.25rem;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+    
+    .routine-table th:nth-child(1),
+    .routine-table td:nth-child(1) {
+        width: 80px;
+        min-width: 80px;
+    }
+    
+    .routine-table th:nth-child(2),
+    .routine-table td:nth-child(2) {
+        width: 70px;
+        min-width: 70px;
+    }
+    
+    .routine-table th:nth-child(3),
+    .routine-table td:nth-child(3) {
+        width: 100px;
+        min-width: 100px;
+    }
+    
+    .routine-table th:nth-child(4),
+    .routine-table td:nth-child(4) {
+        width: 200px;
+        min-width: 200px;
+        text-align: left;
+    }
+    
+    .routine-table th:nth-child(5),
+    .routine-table td:nth-child(5) {
+        width: 80px;
+        min-width: 80px;
+    }
+    
+    .routine-table th:nth-child(6),
+    .routine-table td:nth-child(6) {
+        width: 60px;
+        min-width: 60px;
+    }
+    
+    .routine-table th:nth-child(7),
+    .routine-table td:nth-child(7) {
+        width: 80px;
+        min-width: 80px;
+    }
+    
+    .routine-table th:nth-child(8),
+    .routine-table td:nth-child(8) {
+        width: 80px;
+        min-width: 80px;
+    }
+    
+    /* Ensure table wrapper allows horizontal scrolling */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nstu-logo {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.3rem;
+    }
+    
+    .header p {
+        font-size: 0.9rem;
+    }
+}

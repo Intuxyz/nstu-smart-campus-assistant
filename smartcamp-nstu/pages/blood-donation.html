@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation - NSTU Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        .blood-badge { font-weight: 700; }
+        .donor-card { border-left: 4px solid var(--nstu-accent); }
+    </style>
+</head>
+<body class="with-fixed-header">
+    <div id="header-container"></div>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-droplet text-nstu me-2"></i>Blood Donation</h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-nstu" data-bs-toggle="modal" data-bs-target="#requestBloodModal">
+                    <i class="fas fa-hand-holding-heart me-1"></i> Request Blood
+                </button>
+                <button class="btn btn-nstu" data-bs-toggle="modal" data-bs-target="#addDonorModal">
+                    <i class="fas fa-user-plus me-1"></i> Add Donor
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-filter me-2"></i>Filters</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Blood Group</label>
+                        <select class="form-select" id="filterGroup">
+                            <option value="all">All</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Availability</label>
+                        <select class="form-select" id="filterAvailability">
+                            <option value="all">All</option>
+                            <option value="available">Available</option>
+                            <option value="unavailable">Unavailable</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <div class="ms-auto">
+                            <button class="btn btn-outline-nstu me-2" id="resetFilters">Reset</button>
+                            <button class="btn btn-nstu" id="applyFilters">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="donorList"></div>
+    </div>
+
+    <!-- Add Donor Modal -->
+    <div class="modal fade" id="addDonorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Add Donor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addDonorForm">
+                        <input type="hidden" id="donorId">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" id="donorName" required minlength="3" maxlength="80">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Blood Group</label>
+                            <select class="form-select" id="donorGroup" required>
+                                <option value="">Select</option>
+                                <option>A+</option><option>A-</option>
+                                <option>B+</option><option>B-</option>
+                                <option>O+</option><option>O-</option>
+                                <option>AB+</option><option>AB-</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Last Donated</label>
+                            <input type="date" class="form-control" id="donorLast">
+                        </div>
+                        <div class="mb-3 form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="donorAvailable" checked>
+                            <label class="form-check-label" for="donorAvailable">Available</label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact</label>
+                            <input type="text" class="form-control" id="donorContact" required placeholder="Phone or Email"
+                                   pattern="^(\\+?\d[\d\s-]{6,}|[^\s@]+@[^\s@]+\.[^\s@]+)$"
+                                   title="Enter a valid phone number or email address">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="saveDonorBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Blood Modal -->
+    <div class="modal fade" id="requestBloodModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-ambulance me-2"></i>Request Blood</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="requestBloodForm">
+                        <div class="mb-3">
+                            <label class="form-label">Blood Group</label>
+                            <select class="form-select" required>
+                                <option value="">Select</option>
+                                <option>A+</option><option>A-</option>
+                                <option>B+</option><option>B-</option>
+                                <option>O+</option><option>O-</option>
+                                <option>AB+</option><option>AB-</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Urgency</label>
+                            <select class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Normal</option>
+                                <option>Urgent</option>
+                                <option>Emergency</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Hospital/Location</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="submitRequest">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University 2025 - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/shared.js"></script>
+    <script>
+        // Load shared header with Back to Dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            $('#header-container').load('../components/header.html');
+        });
+        const DONOR_STORAGE = 'nstu_blood_donors';
+        const sampleDonors = [
+            { id: 1, name: 'Hasan Mahmud', group: 'O+', last: '2025-07-01', available: true, contact: '01711-000111' },
+            { id: 2, name: 'Sabrina Islam', group: 'A-', last: '2025-05-10', available: false, contact: '01711-000222' },
+            { id: 3, name: 'Tanvir Ahmed', group: 'B+', last: '2025-08-20', available: true, contact: 'tanvir@nstu.edu.bd' }
+        ];
+
+        function loadDonors() { try { return JSON.parse(localStorage.getItem(DONOR_STORAGE)) || []; } catch { return []; } }
+        function saveDonors(list) { localStorage.setItem(DONOR_STORAGE, JSON.stringify(list)); }
+        function ensureDonorSeed() { if (loadDonors().length === 0) saveDonors(sampleDonors); }
+
+        function renderDonors(list) {
+            const container = document.getElementById('donorList');
+            container.innerHTML = '';
+            if (!list.length) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-4">No donors match your filters.</div>';
+                return;
+            }
+            list.forEach(d => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card donor-card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">${d.name}</h5>
+                                    <span class="badge bg-danger blood-badge">${d.group}</span>
+                                </div>
+                                <span class="badge ${d.available ? 'bg-success' : 'bg-secondary'}">${d.available ? 'Available' : 'Unavailable'}</span>
+                            </div>
+                            <p class="mb-1 mt-2"><strong>Last Donated:</strong> ${d.last || '-'}</p>
+                            <p class="mb-0"><i class="fas fa-phone me-2"></i>${d.contact}</p>
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button class="btn btn-sm btn-outline-nstu" onclick="editDonor(${d.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-nstu" onclick="deleteDonor(${d.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                container.appendChild(col);
+            });
+        }
+
+        function getFilteredDonors(list) {
+            const group = document.getElementById('filterGroup').value;
+            const availability = document.getElementById('filterAvailability').value;
+            return list.filter(d => {
+                const gOk = group === 'all' || d.group === group;
+                const aOk = availability === 'all' || (availability === 'available' ? d.available : !d.available);
+                return gOk && aOk;
+            });
+        }
+        function applyFilters() { renderDonors(getFilteredDonors(loadDonors())); }
+
+        function editDonor(id) {
+            const all = loadDonors();
+            const d = all.find(x => x.id === id);
+            if (!d) return;
+            document.getElementById('donorId').value = d.id;
+            document.getElementById('donorName').value = d.name;
+            document.getElementById('donorGroup').value = d.group;
+            document.getElementById('donorLast').value = d.last || '';
+            document.getElementById('donorAvailable').checked = !!d.available;
+            document.getElementById('donorContact').value = d.contact;
+            const modal = new bootstrap.Modal(document.getElementById('addDonorModal'));
+            modal.show();
+        }
+        function deleteDonor(id) {
+            if (!confirm('Delete this donor?')) return;
+            const all = loadDonors().filter(x => x.id !== id);
+            saveDonors(all);
+            applyFilters();
+            showToast('Donor deleted.', 'success');
+        }
+        window.editDonor = editDonor;
+        window.deleteDonor = deleteDonor;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            ensureDonorSeed();
+            applyFilters();
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', function(){
+                document.getElementById('filterGroup').value = 'all';
+                document.getElementById('filterAvailability').value = 'all';
+                applyFilters();
+            });
+            document.getElementById('submitRequest').addEventListener('click', function(){
+                const form = document.getElementById('requestBloodForm');
+                if (form.checkValidity()) {
+                    alert('Your blood request has been submitted (demo).');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('requestBloodModal'));
+                    modal.hide();
+                    form.reset();
+                } else {
+                    form.reportValidity();
+                }
+            });
+
+            document.getElementById('saveDonorBtn').addEventListener('click', function(){
+                const form = document.getElementById('addDonorForm');
+                if (!form.checkValidity()) { form.reportValidity(); showToast('Please fill all fields correctly.', 'danger'); return; }
+                const all = loadDonors();
+                const data = {
+                    id: Date.now(),
+                    name: document.getElementById('donorName').value.trim(),
+                    group: document.getElementById('donorGroup').value,
+                    last: document.getElementById('donorLast').value,
+                    available: document.getElementById('donorAvailable').checked,
+                    contact: document.getElementById('donorContact').value.trim()
+                };
+                const editId = document.getElementById('donorId').value;
+                if (editId) {
+                    data.id = parseInt(editId, 10);
+                    const idx = all.findIndex(x => x.id === data.id);
+                    if (idx !== -1) all[idx] = data;
+                    showToast('Donor updated.', 'success');
+                } else {
+                    all.unshift(data);
+                    showToast('Donor created.', 'success');
+                }
+                saveDonors(all);
+                applyFilters();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addDonorModal'));
+                modal.hide();
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

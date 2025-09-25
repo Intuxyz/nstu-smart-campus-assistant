@@ -1,0 +1,769 @@
+/* Shared Styles for NSTU Portal */
+:root {
+    --nstu-primary: #006a4e;
+    --nstu-secondary: #8cc63f;
+    --nstu-accent: #ff6b00;
+    --nstu-holiday: #e63946;
+    --nstu-light: #f5f9f7;
+    --nstu-dark: #333;
+    --nstu-gray: #6c757d;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--nstu-light);
+    color: var(--nstu-dark);
+}
+
+/* Utility: apply only on pages with a fixed header */
+.with-fixed-header {
+    padding-top: 120px; /* Account for fixed header */
+}
+
+/* Header Styles - Consistent across all pages */
+.header {
+    background: linear-gradient(135deg, var(--nstu-primary) 0%, var(--nstu-secondary) 100%);
+    color: white;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-height: 80px; /* Ensure consistent minimum height */
+}
+
+/* Ensure the user info area (with Back to Dashboard / Logout) displays correctly */
+#userInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Logo container consistent sizing */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-container h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.logo-container p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* NSTU Logo consistent sizing */
+.nstu-logo {
+    height: 60px;
+    width: 60px;
+    flex-shrink: 0; /* Prevent logo from shrinking */
+}
+
+/* Navigation */
+.navbar {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 1020;
+}
+
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+}
+
+.nav-link {
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    color: var(--nstu-dark);
+    transition: all 0.2s;
+}
+
+.nav-link:hover, .nav-link:focus {
+    color: var(--nstu-primary);
+}
+
+.nav-link.active {
+    color: white !important;
+    background-color: var(--nstu-primary);
+    border-radius: 4px;
+}
+
+/* Responsive behavior for mobile */
+@media (max-width: 991.98px) {
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .navbar-collapse:not(.show) {
+        display: none;
+    }
+    
+    .navbar-collapse.show {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Buttons */
+.btn-nstu {
+    background-color: var(--nstu-primary);
+    color: white;
+    border: none;
+    transition: all 0.3s;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+.btn-nstu:hover {
+    background-color: var(--nstu-secondary);
+    color: var(--nstu-dark);
+}
+
+.btn-nstu:focus,
+.btn-outline-nstu:focus {
+    box-shadow: 0 0 0 0.25rem rgba(140, 198, 63, 0.25);
+}
+
+.btn-outline-nstu {
+    color: var(--nstu-primary);
+    border-color: var(--nstu-primary);
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+.btn-outline-nstu:hover {
+    background-color: var(--nstu-primary);
+    color: white;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: var(--nstu-primary);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+    padding: 0.75rem 1.25rem;
+}
+
+/* Forms */
+.form-control:focus, .form-select:focus {
+    border-color: var(--nstu-secondary);
+    box-shadow: 0 0 0 0.25rem rgba(140, 198, 63, 0.25);
+}
+
+/* Utility Classes */
+.text-nstu-primary { color: var(--nstu-primary) !important; }
+.text-nstu-secondary { color: var(--nstu-secondary) !important; }
+.bg-nstu-light { background-color: var(--nstu-light); }
+
+/* Accessibility Utility Classes */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .with-fixed-header {
+        padding-top: 160px;
+    }
+    
+    .logo-container h1 {
+        font-size: 1.25rem;
+    }
+    
+    .logo-container p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 0;
+    }
+    
+    .with-fixed-header {
+        padding-top: 140px;
+    }
+    
+    .logo-container h1 {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-nav {
+        margin-top: 1rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+    }
+
+    /* Hide user info on very small screens to make room for hamburger */
+    #userInfo {
+        display: none;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* ==============================
+   Dashboard Page Styles
+   (moved from pages/dashboard.html inline <style>)
+   ============================== */
+.dashboard-widget {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    border: none;
+}
+
+.dashboard-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.widget-header {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 1rem 1.25rem;
+    background-color: #f8f9fa;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Green variant for widget headers (used in mini windows like University Guide) */
+.widget-header.nstu-green {
+    background-color: var(--nstu-primary);
+    color: #fff;
+}
+.widget-header.nstu-green h5,
+.widget-header.nstu-green .btn,
+.widget-header.nstu-green i {
+    color: #fff;
+}
+
+.widget-body {
+    padding: 1.25rem;
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--nstu-primary);
+}
+
+.stat-card h3 {
+    margin: 0.5rem 0;
+    font-weight: 700;
+}
+
+.upcoming-classes .class-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.class-time {
+    font-weight: 600;
+    color: var(--nstu-primary);
+    min-width: 120px;
+}
+
+.class-details { flex-grow: 1; padding: 0 1rem; }
+
+.class-room {
+    background: var(--nstu-light);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.announcement-item { padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+.announcement-date { font-size: 0.8rem; color: #6c757d; }
+
+/* Scope tab overrides to the dashboard widget only */
+.dashboard-widget .nav-tabs .nav-link.active {
+    background-color: var(--nstu-light);
+    color: var(--nstu-primary);
+    border-color: var(--nstu-light);
+}
+
+.dashboard-widget .tab-content {
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Reusable small search input size for modals (e.g., University Guide) */
+.guide-search-input {
+    max-width: 200px;
+}
+
+@media (max-width: 768px) {
+    .quick-stats { grid-template-columns: 1fr 1fr; }
+    .stat-card { padding: 1rem 0.5rem; }
+}
+
+/* ==============================
+   Routine Page Styles
+   (moved from pages/routine.html inline <style>)
+   ============================== */
+.schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.schedule-table thead th {
+    background-color: var(--nstu-light);
+    color: var(--nstu-dark);
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.75rem;
+}
+.schedule-table tbody tr:hover { background-color: rgba(0, 106, 78, 0.05); }
+.time-slot { font-weight: 500; white-space: nowrap; }
+.course-code { font-weight: 600; color: var(--nstu-primary); }
+.teacher-name { font-style: italic; color: #6c757d; font-size: 0.9em; }
+.room-badge { background-color: #e9ecef; color: #495057; font-weight: 600; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; }
+.current-class { background-color: rgba(140, 198, 63, 0.1) !important; position: relative; }
+.current-class::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background-color: var(--nstu-secondary); }
+/* Scope nav tabs for routine page */
+#routineTabs .nav-link { color: var(--nstu-dark); font-weight: 500; border: none; padding: 10px 20px; margin-right: 5px; border-radius: 4px 4px 0 0; }
+#routineTabs .nav-link.active { background-color: white; color: var(--nstu-primary); border-bottom: 3px solid var(--nstu-primary); }
+
+/* ==============================
+   Bus Page Styles
+   ============================== */
+.bus-map {
+    height: 420px;
+    border-radius: 8px;
+    overflow: hidden; /* ensure tiles respect rounded corners */
+}
+.bus-layout { align-items: flex-start; }
+.schedule-column { order: 1; }
+.map-column { order: 2; }
+.map-column .bus-map { height: 320px; }
+.schedule-table-wrap { max-height: 360px; overflow: auto; }
+.search-input-group { max-width: 280px; }
+.stop-select { width: 260px; }
+.map-legend .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend .legend-swatch { display: inline-block; width: 14px; height: 6px; border-radius: 3px; vertical-align: middle; }
+.map-legend .legend-city { background-color: #0d6efd; }
+.map-legend .legend-campus { background-color: #8cc63f; border: 1px dashed #6da83b; }
+
+@media (min-width: 1200px) {
+  .map-column .bus-map { height: 360px; }
+  .schedule-table-wrap { max-height: 420px; }
+}
+.schedule-table td { vertical-align: middle; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; }
+.stop-time { font-weight: 600; color: var(--nstu-primary); text-align: center; position: relative; min-width: 80px; }
+.stop-time.next-bus { background-color: rgba(0, 106, 78, 0.1); border-radius: 4px; position: relative; }
+.stop-time.next-bus::after { content: 'Next'; position: absolute; top: -10px; right: 5px; background-color: var(--nstu-accent); color: white; padding: 2px 5px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+.location-name { font-weight: 600; color: var(--nstu-dark); }
+.upcoming-bus { background-color: rgba(140, 198, 63, 0.1); border-left: 4px solid var(--nstu-secondary); padding: 15px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+.bus-status { display: flex; align-items: center; margin-bottom: 10px; }
+.bus-status i { font-size: 24px; margin-right: 10px; color: var(--nstu-accent); }
+.bus-status .badge { margin-left: 10px; font-size: 12px; padding: 3px 8px; }
+
+/* ==============================
+   Bus Page Styles - Improved Mobile Layout
+   ============================== */
+.bus-map {
+    height: 400px; /* Increased from 300px */
+    border-radius: 8px;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Direction selection buttons */
+.direction-btn {
+    transition: all 0.3s ease;
+    border: 2px solid var(--nstu-primary);
+    background-color: white;
+    color: var(--nstu-primary);
+}
+
+.direction-btn:hover {
+    background-color: rgba(0, 106, 78, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 106, 78, 0.2);
+}
+
+.direction-btn.active {
+    background-color: var(--nstu-primary);
+    color: white;
+    border-color: var(--nstu-primary);
+}
+
+.direction-btn.active:hover {
+    background-color: var(--nstu-secondary);
+    border-color: var(--nstu-secondary);
+    color: var(--nstu-dark);
+}
+
+/* Schedule table improvements */
+.schedule-table-wrap { 
+    max-height: 400px; 
+    overflow: auto; 
+}
+
+.schedule-table td { 
+    vertical-align: middle; 
+    padding: 0.75rem; 
+    border-bottom: 1px solid #f0f0f0; 
+}
+
+.stop-time { 
+    font-weight: 600; 
+    color: var(--nstu-primary); 
+    text-align: center; 
+    position: relative; 
+    min-width: 80px; 
+}
+
+.stop-time.next-bus { 
+    background-color: rgba(0, 106, 78, 0.1); 
+    border-radius: 4px; 
+    position: relative; 
+}
+
+.stop-time.next-bus::after { 
+    content: 'Next'; 
+    position: absolute; 
+    top: -10px; 
+    right: 5px; 
+    background-color: var(--nstu-accent); 
+    color: white; 
+    padding: 2px 5px; 
+    border-radius: 3px; 
+    font-size: 10px; 
+    font-weight: bold; 
+}
+
+.location-name { 
+    font-weight: 600; 
+    color: var(--nstu-dark); 
+}
+
+.upcoming-bus { 
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); 
+    border-left: 4px solid var(--nstu-secondary); 
+    padding: 15px; 
+    margin: 20px 0; 
+    border-radius: 0 8px 8px 0; 
+}
+
+.bus-status { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 10px; 
+}
+
+.bus-status i { 
+    font-size: 24px; 
+    margin-right: 10px; 
+    color: var(--nstu-accent); 
+}
+
+.bus-status .badge { 
+    margin-left: 10px; 
+    font-size: 12px; 
+    padding: 3px 8px; 
+}
+
+/* Map legend */
+.map-legend .legend-item { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 6px; 
+}
+
+.map-legend .legend-swatch { 
+    display: inline-block; 
+    width: 14px; 
+    height: 6px; 
+    border-radius: 3px; 
+    vertical-align: middle; 
+}
+
+.map-legend .legend-city { 
+    background-color: #0d6efd; 
+}
+
+.map-legend .legend-campus { 
+    background-color: #8cc63f; 
+    border: 1px dashed #6da83b; 
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 768px) {
+    .bus-map {
+        height: 250px;
+    }
+    
+    .direction-btn {
+        padding: 1rem !important;
+        font-size: 0.9rem;
+    }
+    
+    .direction-btn i {
+        font-size: 1.5rem !important;
+    }
+    
+    .schedule-table-wrap {
+        max-height: 300px;
+    }
+    
+    .upcoming-bus {
+        margin: 15px 0;
+        padding: 12px;
+    }
+    
+    .bus-status i {
+        font-size: 20px;
+        margin-right: 8px;
+    }
+}
+
+@media (min-width: 992px) {
+    .bus-map {
+        height: 350px;
+    }
+    
+    .schedule-table-wrap {
+        max-height: 450px;
+    }
+}
+
+/* Stop selection highlighting */
+.selected-stop {
+    background-color: rgba(255, 193, 7, 0.2) !important;
+    border-left: 4px solid #ffc107 !important;
+    animation: highlightPulse 2s ease-in-out;
+}
+
+.selected-stop .location-name {
+    font-weight: 700;
+    color: var(--nstu-primary) !important;
+}
+
+.selected-stop .stop-time {
+    background-color: rgba(255, 193, 7, 0.3);
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Stop info panel styling */
+.schedule-card .bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.schedule-card .border-bottom {
+    border-bottom: 2px solid #dee2e6 !important;
+}
+
+/* Stop selection dropdown improvements */
+.schedule-card select {
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.schedule-card select:focus {
+    border-color: var(--nstu-primary);
+    box-shadow: 0 0 0 0.25rem rgba(0, 106, 78, 0.25);
+}
+
+/* Highlight animation */
+@keyframes highlightPulse {
+    0% { 
+        background-color: rgba(255, 193, 7, 0.4);
+        transform: scale(1.02);
+    }
+    50% { 
+        background-color: rgba(255, 193, 7, 0.3);
+    }
+    100% { 
+        background-color: rgba(255, 193, 7, 0.2);
+        transform: scale(1);
+    }
+}
+
+/* Stop times display */
+.schedule-card .badge.bg-nstu {
+    background-color: var(--nstu-primary) !important;
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Mobile responsiveness for stop selection */
+@media (max-width: 768px) {
+    .schedule-card .col-md-8,
+    .schedule-card .col-md-4 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .schedule-card .text-end {
+        text-align: left !important;
+    }
+    
+    .selected-stop {
+        border-left: 3px solid #ffc107 !important;
+    }
+}
+
+/* ==============================
+   Hamburger Menu Styles
+   ============================== */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-left: auto;
+    z-index: 1000;
+}
+
+.hamburger-box {
+    width: 30px;
+    height: 24px;
+    display: inline-block;
+    position: relative;
+}
+
+.hamburger-inner {
+    display: block;
+    top: 50%;
+    margin-top: -2px;
+}
+
+.hamburger-inner, 
+.hamburger-inner::before, 
+.hamburger-inner::after {
+    width: 30px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    position: absolute;
+    transition: transform 0.15s ease;
+}
+
+.hamburger-inner::before, 
+.hamburger-inner::after {
+    content: "";
+    display: block;
+}
+
+.hamburger-inner::before {
+    top: -8px;
+}
+
+.hamburger-inner::after {
+    bottom: -8px;
+}
+
+/* Active state */
+.hamburger.is-active .hamburger-inner {
+    transform: rotate(45deg);
+}
+
+.hamburger.is-active .hamburger-inner::before {
+    transform: translateY(8px) rotate(90deg);
+}
+
+.hamburger.is-active .hamburger-inner::after {
+    transform: translateY(-8px) rotate(90deg);
+}
+
+/* Mobile menu */
+.mobile-menu {
+    display: none;
+    background: white;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.mobile-menu .nav-link {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+@media (max-width: 991.98px) {
+    .hamburger {
+        display: block;
+    }
+    
+    .mobile-menu {
+        display: block;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .mobile-menu.is-active {
+        max-height: 500px;
+        padding: 1rem 0;
+    }
+}

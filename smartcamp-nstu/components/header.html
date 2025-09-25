@@ -1,0 +1,92 @@
+<!-- Header Section -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="logo-container">
+                <a href="../index.html" class="text-decoration-none d-flex align-items-center">
+                    <svg class="nstu-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80">
+                        <circle cx="50" cy="50" r="45" fill="#006a4e" />
+                        <path d="M50 20 L72 40 L65 50 L75 60 L50 80 L25 60 L35 50 L28 40 Z" fill="#8cc63f" />
+                        <text x="50" y="52" text-anchor="middle" fill="white" font-size="12">NSTU</text>
+                    </svg>
+                    <div class="ms-3 text-white">
+                        <h1 class="mb-0">NSTU Smart Campus Assistant</h1>
+                        <p class="mb-0">Intelligent Campus Management System</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger d-lg-none"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle main menu"
+                    aria-controls="mobile-menu"
+                    title="Toggle main navigation menu"
+                    aria-haspopup="true">
+                <span class="hamburger-box" aria-hidden="true">
+                    <span class="hamburger-inner"></span>
+                </span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <div id="userInfo">
+                <span class="user-welcome text-white me-3">Welcome Dear Student, <span id="userName">User</span></span>
+                <button class="btn btn-outline-light btn-sm" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav id="mobile-menu" class="mobile-menu" aria-label="Main navigation">
+            <div class="container">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="alarm.html" class="nav-link">Alarms</a>
+                <a href="bus.html" class="nav-link">Bus Schedule</a>
+                <a href="routine.html" class="nav-link">Routine</a>
+                <a href="holiday.html" class="nav-link">Holidays</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation" title="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="alarm.html"><i class="fas fa-bell me-1"></i> Alarms</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="bus.html"><i class="fas fa-bus me-1"></i> Bus Schedule</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="routine.html"><i class="fas fa-calendar-alt me-1"></i> Routine</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="holiday.html"><i class="fas fa-umbrella-beach me-1"></i> Holidays</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html"><i class="fas fa-cog me-1"></i> Settings</a>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <div class="input-group me-3">
+                    <input type="text" class="form-control form-control-sm" placeholder="Search...">
+                    <button class="btn btn-outline-nstu" type="button" aria-label="Search" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

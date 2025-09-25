@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSTU Smart Campus Assistant - Login Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo-container">
+                    <svg class="nstu-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80" aria-label="NSTU Logo">
+                        <circle cx="50" cy="50" r="45" fill="#006a4e" />
+                        <path d="M50 20 L72 40 L65 50 L75 60 L50 80 L25 60 L35 50 L28 40 Z" fill="#8cc63f" />
+                        <text x="50" y="52" text-anchor="middle" fill="white" font-size="12">NSTU</text>
+                    </svg>
+                    <div class="ms-3 text-white">
+                        <h1 class="mb-0">NSTU Smart Campus Assistant</h1>
+                        <p class="mb-0">Intelligent Campus Management System</p>
+                    </div>
+                </div>
+                
+                <div id="userInfo" class="user-info-container">
+                    <span class="user-welcome text-white me-3">Welcome Dear Student, <span id="userName">User</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Login Section -->
+        <div id="loginSection">
+            <div class="login-container">
+                <div class="text-center mb-4">
+                    <h3>Login to NSTU Portal</h3>
+                    <p class="text-muted">Access your personalized dashboard</p>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="userType" class="form-label">Login As</label>
+                    <select class="form-select" id="userType">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="userId" class="form-label">ID Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="userId" placeholder="Enter your ID number">
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" placeholder="Enter your password">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-nstu w-100 py-2 mb-3" onclick="login()">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </button>
+                
+                <div class="text-center">
+                    <a href="#" class="text-decoration-none small">Forgot Password?</a>
+                    <p class="mt-3 mb-0 text-muted small">
+                        For demo: Use any credentials to login
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard content will be loaded here after login -->
+        <div id="dashboard-content"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-1">Noakhali Science & Technology University  2023 - All Rights Reserved</p>
+            <p class="mb-0 text-muted"><small>Department of Computer Science & Telecommunication Engineering</small></p>
+            <p class="mb-0 mt-2">
+                <a href="#" class="text-white text-decoration-none me-3"><i class="fas fa-phone-alt me-1"></i> 01819-505957</a>
+                <a href="#" class="text-white text-decoration-none"><i class="fas fa-envelope me-1"></i> support@nstu.edu.bd</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/shared.js"></script>
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Handle login
+        function login() {
+            const userId = document.getElementById('userId').value.trim();
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (!userId || !password) {
+                alert('Please enter any ID and password');
+                return;
+            }
+            
+            // Only allow login with password "123"
+            if (password !== '123') {
+                alert('Invalid password. Please use test credentials (password: 123)');
+                return;
+            }
+            
+            // Unified auth: set a single user model compatible with shared.js and legacy pages
+            const userObj = { name: userId, type: userType, studentId: userId };
+            localStorage.setItem('userData', JSON.stringify(userObj)); // used by js/shared.js
+            localStorage.setItem('user', JSON.stringify(userObj));     // legacy compatibility
+            localStorage.setItem('userName', userId); // for display purposes
+            localStorage.setItem('token', 'demo-token-' + Date.now()); // demo token
+            
+            // Redirect to dashboard
+            window.location.href = 'pages/dashboard.html';
+        }
+        
+        // Logout function for header button
+        function logout() {
+            // Clear all data and redirect to login page
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+        
+        // Check authentication status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Set focus to user ID field
+            document.getElementById('userId').focus();
+            
+            // Handle Enter key press for login
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

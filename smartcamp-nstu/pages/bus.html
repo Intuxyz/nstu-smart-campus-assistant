@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Schedule - NSTU Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS (Map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+</head>
+<body class="with-fixed-header">
+    <!-- Toast Container -->
+    <div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1090"></div>
+    
+    <!-- Shared Header + Navigation -->
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo-container">
+                    <a href="../index.html" class="text-decoration-none d-flex align-items-center">
+                        <svg class="nstu-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80">
+                            <circle cx="50" cy="50" r="45" fill="#006a4e" />
+                            <path d="M50 20 L72 40 L65 50 L75 60 L50 80 L25 60 L35 50 L28 40 Z" fill="#8cc63f" />
+                            <text x="50" y="52" text-anchor="middle" fill="white" font-size="12">NSTU</text>
+                        </svg>
+                        <div class="ms-3 text-white">
+                            <h1 class="mb-0">NSTU Smart Campus Assistant</h1>
+                            <p class="mb-0">Intelligent Campus Management System</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div id="userInfo">
+                    <span class="user-welcome text-white me-3">Welcome Dear Student, <span id="userName">User</span></span>
+                    <button class="btn btn-outline-light btn-sm" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-home"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation" title="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alarm.html"><i class="fas fa-bell me-1"></i> Alarms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="bus.html"><i class="fas fa-bus me-1"></i> Bus Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html"><i class="fas fa-calendar-alt me-1"></i> Routine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="holiday.html"><i class="fas fa-umbrella-beach me-1"></i> Holidays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="settings.html"><i class="fas fa-cog me-1"></i> Settings</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <div class="input-group me-3">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search...">
+                        <button class="btn btn-outline-nstu" type="button" aria-label="Search" title="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- This will be loaded by JavaScript -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Route Direction Selection - Prominent at top -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-primary">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-route me-2"></i>Choose Your Route Direction</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <button class="btn btn-outline-nstu w-100 py-3 direction-btn active" data-direction="cityToCampus">
+                                    <i class="fas fa-arrow-right fa-2x mb-2 d-block"></i>
+                                    <strong>City → Campus</strong><br>
+                                    <small class="text-muted">Morning & Afternoon (3 trips)</small>
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-outline-nstu w-100 py-3 direction-btn" data-direction="campusToCity">
+                                    <i class="fas fa-arrow-left fa-2x mb-2 d-block"></i>
+                                    <strong>Campus → City</strong><br>
+                                    <small class="text-muted">Afternoon & Evening (6 trips)</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-nstu-primary"><i class="fas fa-bus me-2"></i>Bus Schedule</h2>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-nstu" id="refreshBtn" onclick="refreshSchedule()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Schedules Column - First on mobile -->
+            <div class="col-lg-7 order-1 order-lg-1">
+                <!-- City to Campus Schedule -->
+                <div class="card mb-4 schedule-card" id="cityToCampusCard">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-arrow-right me-2"></i>City → Campus (Morning & Afternoon)</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-light text-dark">3 trips daily</span>
+                            <button class="btn btn-sm btn-light" data-bs-toggle="collapse" data-bs-target="#cityToCampusWrap" aria-expanded="true" aria-controls="cityToCampusWrap" title="Collapse/Expand">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="cityToCampusWrap" class="collapse show">
+                        <!-- Stop Selection for City to Campus -->
+                        <div class="card-body border-bottom bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <label for="cityToCampusStopSelect" class="form-label mb-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>Find Your Stop (City → Campus):
+                                    </label>
+                                    <select id="cityToCampusStopSelect" class="form-select form-select-sm">
+                                        <option value="">Select a stop to highlight timings...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-outline-nstu btn-sm" onclick="clearStopSelection('cityToCampus')">
+                                        <i class="fas fa-times me-1"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Selected Stop Info -->
+                            <div id="cityToCampusStopInfo" class="mt-3 p-2 bg-white rounded border d-none">
+                                <h6 class="mb-2 text-nstu"><i class="fas fa-clock me-1"></i>Bus Times for Selected Stop:</h6>
+                                <div id="cityToCampusStopTimes" class="small"></div>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive schedule-table-wrap">
+                            <table class="table table-hover schedule-table m-0" id="cityToCampus">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center text-muted small" style="width: 30px;"></th>
+                                        <th>Stop Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cityToCampusBody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus to City Schedule -->
+                <div class="card mb-4 schedule-card" id="campusToCityCard" style="display: none;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-arrow-left me-2"></i>Campus → City (Afternoon & Evening)</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-light text-dark">6 trips daily</span>
+                            <button class="btn btn-sm btn-light" data-bs-toggle="collapse" data-bs-target="#campusToCityWrap" aria-expanded="true" aria-controls="campusToCityWrap" title="Collapse/Expand">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="campusToCityWrap" class="collapse show">
+                        <!-- Stop Selection for Campus to City -->
+                        <div class="card-body border-bottom bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <label for="campusToCityStopSelect" class="form-label mb-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>Find Your Stop (Campus → City):
+                                    </label>
+                                    <select id="campusToCityStopSelect" class="form-select form-select-sm">
+                                        <option value="">Select a stop to highlight timings...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-outline-nstu btn-sm" onclick="clearStopSelection('campusToCity')">
+                                        <i class="fas fa-times me-1"></i>Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Selected Stop Info -->
+                            <div id="campusToCityStopInfo" class="mt-3 p-2 bg-white rounded border d-none">
+                                <h6 class="mb-2 text-nstu"><i class="fas fa-clock me-1"></i>Bus Times for Selected Stop:</h6>
+                                <div id="campusToCityStopTimes" class="small"></div>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive schedule-table-wrap">
+                            <table class="table table-hover schedule-table m-0" id="campusToCity">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center text-muted small" style="width: 30px;"></th>
+                                        <th>Stop Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="campusToCityBody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Column - Last in mobile, below everything -->
+            <div class="col-lg-5 order-3 order-lg-2 mb-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-map-marker-alt me-2"></i>Bus Route Map</span>
+                        <span class="badge bg-light text-dark">Interactive</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="busMap" class="bus-map"></div>
+                        <div class="map-legend small text-muted mt-2">
+                            <span class="legend-item"><span class="legend-swatch legend-city"></span> City → Campus</span>
+                            <span class="legend-item ms-3"><span class="legend-swatch legend-campus"></span> Campus → City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <h5><i class="fas fa-info-circle"></i> Important Notice</h5>
+        <p class="mb-0">
+            Bus schedules are subject to change during holidays and university events. Please check back regularly for updates.
+            For any queries, contact the transport office at <a href="mailto:transport@nstu.edu.bd" class="alert-link">transport@nstu.edu.bd</a> or call <a href="tel:01819505957" class="alert-link">01819-505957</a>.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University &copy; 2023 - All Rights Reserved</p>
+            <p class="text-muted mb-0"><small>Transport Office: <a href="tel:01819505957" class="text-decoration-none">01819-505957</a></small></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Leaflet JS (Map) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Page-specific JavaScript -->
+    <script>
+        // Static bus schedule data with stop-by-stop timings (reduced to 3 main stops)
+        const busSchedules = {
+            campusToCity: {
+                name: 'Campus to City',
+                description: 'Afternoon & Evening Schedule',
+                stops: [
+                    'Z Mor',
+                    'Thokor',
+                    'Sonapur Zero Point',
+                    'College Gate',
+                    'Karamatia',
+                    'Gorosthan',
+                    'Dander Hat',
+                    'Dott Barir Mor',
+                    'Mokut',
+                    'Upazila',
+                    'What Hall',
+                    "Jahurul Haq Mia's Garage",
+                    'Rashid Colony',
+                    'Bishwanath',
+                    'Cinema Hall',
+                    'Pouro Bazar',
+                    'Bor Mosjid Mor',
+                    'Town Hall Mor',
+                    'Maijdee Court Petrol Pump',
+                    'Maijdee New Bus Stand'
+                ],
+                trips: [
+                    {
+                        busNo: '12:00 PM',
+                        times: [
+                            '12:05 PM','12:07 PM','12:10 PM','12:12 PM','12:14 PM','12:16 PM','12:18 PM','12:20 PM','12:22 PM','12:23 PM','12:24 PM','12:25 PM','12:26 PM','12:27 PM','12:28 PM','12:30 PM','12:35 PM','12:37 PM','12:40 PM','12:42 PM'
+                        ]
+                    },
+                    {
+                        busNo: '1:00 PM',
+                        times: [
+                            '1:05 PM','1:07 PM','1:10 PM','1:12 PM','1:14 PM','1:16 PM','1:18 PM','1:20 PM','1:22 PM','1:23 PM','1:24 PM','1:25 PM','1:26 PM','1:27 PM','1:28 PM','1:30 PM','1:35 PM','1:37 PM','1:40 PM','1:42 PM'
+                        ]
+                    },
+                    {
+                        busNo: '2:00 PM',
+                        times: [
+                            '2:05 PM','2:07 PM','2:10 PM','2:12 PM','2:14 PM','2:16 PM','2:18 PM','2:20 PM','2:22 PM','2:23 PM','2:24 PM','2:25 PM','2:26 PM','2:27 PM','2:28 PM','2:30 PM','2:35 PM','2:37 PM','2:40 PM','2:42 PM'
+                        ]
+                    },
+                    {
+                        busNo: '4:00 PM',
+                        times: [
+                            '4:05 PM','4:07 PM','4:10 PM','4:12 PM','4:14 PM','4:16 PM','4:18 PM','4:20 PM','4:22 PM','4:23 PM','4:24 PM','4:25 PM','4:26 PM','4:27 PM','4:28 PM','4:30 PM','4:35 PM','4:37 PM','4:40 PM','4:42 PM'
+                        ]
+                    },
+                    {
+                        busNo: '5:00 PM',
+                        times: [
+                            '5:05 PM','5:07 PM','5:10 PM','5:12 PM','5:14 PM','5:16 PM','5:18 PM','5:20 PM','5:22 PM','5:23 PM','5:24 PM','5:25 PM','5:26 PM','5:27 PM','5:28 PM','5:30 PM','5:35 PM','5:37 PM','5:40 PM','5:42 PM'
+                        ]
+                    },
+                    {
+                        busNo: '6:15–6:30 PM',
+                        times: [
+                            '6:16 PM','6:17 PM','6:20 PM','6:22 PM','6:23 PM','6:24 PM','6:25 PM','6:26 PM','6:27 PM','6:23 PM','6:24 PM','6:25 PM','6:26 PM','6:27 PM','6:28 PM','6:30 PM','6:35 PM','6:37 PM','6:40 PM','6:42 PM'
+                        ]
+                    }
+                ]
+            },
+            cityToCampus: {
+                name: 'City to Campus',
+                description: 'Morning & Afternoon Schedule',
+                stops: [
+                    'Begumganj Chowrasta',
+                    'Globe Factory',
+                    'Ramzan Bibi',
+                    'Bor Mosjid Mor',
+                    'Gabua',
+                    'Noakhali Gate',
+                    'Maijdee Bazar',
+                    'Rashid Colony',
+                    "Jahurul Haq Mia's Garage",
+                    'Sonapur Zero Point',
+                    'Thokor',
+                    'Z Mor',
+                    'Campus'
+                ],
+                trips: [
+                    {
+                        busNo: '7:50–8:40 AM',
+                        times: [
+                            '7:50 AM','7:52 AM','7:53 AM','7:55 AM','7:57 AM','7:58 AM','8:00 AM','8:14 AM','8:16 AM','8:34 AM','8:37 AM','8:38 AM','9:32 AM'
+                        ]
+                    },
+                    {
+                        busNo: '9:00–10:00 AM',
+                        times: [
+                            '9:00 AM','9:02 AM','9:03 AM','9:05 AM','9:07 AM','9:08 AM','9:10 AM','9:24 AM','9:42 AM','9:55 AM','9:28 AM','9:59 AM','10:02 AM'
+                        ]
+                    },
+                    {
+                        busNo: '1:00–1:30 PM',
+                        times: [
+                            '1:00 PM','1:02 PM','1:00 PM','1:05 PM','1:07 PM','1:09 PM','1:11 PM','1:22 PM','1:12 PM','1:24 PM','1:27 PM','', ''
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Key bus stops with approximate coordinates (adjust as needed)
+        const busStops = [
+            { name: 'NSTU Garage', coords: [22.7926, 91.1000] },
+            { name: 'Maijdi Sudharam Thana Stand', coords: [22.8255, 91.0973] },
+            { name: 'Chowrasta Bus Stand', coords: [22.8704, 91.0982] }
+        ];
+
+        // Load bus schedules (now using static data)
+        function loadBusSchedules() {
+            // Render schedules
+            renderSchedule('campusToCity');
+            renderSchedule('cityToCampus');
+            
+            // Highlight current time
+            highlightCurrentTime();
+            
+            // Show success message
+            showToast('Bus schedule loaded successfully', 'success');
+        }
+
+        // Render schedule table with stop-by-stop timings
+        function renderSchedule(direction) {
+            const table = document.getElementById(direction);
+            const tbody = document.getElementById(direction + 'Body');
+            const scheduleData = busSchedules[direction];
+            if (!table || !tbody || !scheduleData) return;
+
+            // Build thead dynamically from trips
+            const thead = table.querySelector('thead');
+            if (thead) {
+                const tr = document.createElement('tr');
+                
+                // Add direction column header
+                const thDirection = document.createElement('th');
+                thDirection.className = 'text-center text-muted small';
+                thDirection.style.width = '30px';
+                tr.appendChild(thDirection);
+                
+                const thStop = document.createElement('th');
+                thStop.textContent = 'Stop Name';
+                tr.appendChild(thStop);
+                
+                scheduleData.trips.forEach(trip => {
+                    const th = document.createElement('th');
+                    th.className = 'text-center';
+                    th.textContent = trip.busNo;
+                    tr.appendChild(th);
+                });
+                thead.innerHTML = '';
+                thead.appendChild(tr);
+            }
+
+            // Populate tbody with stop rows
+            tbody.innerHTML = '';
+            scheduleData.stops.forEach((stop, stopIndex) => {
+                const row = document.createElement('tr');
+                
+                // Add direction indicator for first column
+                const directionCell = document.createElement('td');
+                directionCell.className = 'text-center text-muted small';
+                directionCell.innerHTML = direction === 'cityToCampus' ? 
+                    '<i class="fas fa-arrow-right text-primary"></i>' : 
+                    '<i class="fas fa-arrow-left text-success"></i>';
+                directionCell.style.width = '30px';
+                row.appendChild(directionCell);
+                
+                const stopCell = document.createElement('td');
+                stopCell.className = 'location-name';
+                stopCell.textContent = stop;
+                row.appendChild(stopCell);
+                
+                scheduleData.trips.forEach(trip => {
+                    const timeCell = document.createElement('td');
+                    timeCell.className = 'stop-time text-center';
+                    const timeValue = trip.times[stopIndex] || '';
+                    if (timeValue) timeCell.setAttribute('data-time', timeValue);
+                    timeCell.textContent = timeValue;
+                    row.appendChild(timeCell);
+                });
+                tbody.appendChild(row);
+            });
+        }
+
+        // Highlight current time and next bus
+        function highlightCurrentTime() {
+            const now = new Date();
+
+            // Reset highlights
+            document.querySelectorAll('.stop-time').forEach(cell => cell.classList.remove('next-bus'));
+
+            // Helper to parse 'h:mm AM/PM' into a Date today
+            const parseTimeToDate = (label, baseDate) => {
+                if (!label) return null;
+                const parts = label.trim().split(/\s+/); // [time, AM/PM]
+                if (parts.length < 2) return null;
+                const ampm = parts[1].toUpperCase();
+                const hm = parts[0].split(':');
+                if (hm.length < 2) return null;
+                let h = parseInt(hm[0], 10);
+                const mStr = hm[1].replace(/[^0-9]/g, '');
+                let m = parseInt(mStr, 10);
+                if (Number.isNaN(h) || Number.isNaN(m)) return null;
+                // 12-hour to 24-hour conversion
+                if (ampm === 'AM' && h === 12) h = 0; // 12:xx AM -> 00:xx
+                if (ampm === 'PM' && h !== 12) h += 12; // 1-11 PM -> 13-23
+                const d = new Date(baseDate);
+                d.setHours(h, m, 0, 0);
+                return d;
+            };
+
+            let best = null; // { when: Date, stop, directionKey, directionName, busNo, stopIndex }
+
+            // Consider all times today
+            Object.entries(busSchedules).forEach(([directionKey, schedule]) => {
+                schedule.trips.forEach(trip => {
+                    trip.times.forEach((label, idx) => {
+                        const when = parseTimeToDate(label, now);
+                        if (!when) return;
+                        if (when > now && (!best || when < best.when || (when.getTime() === best.when?.getTime() && directionKey === 'cityToCampus'))) {
+                            best = { when, stop: schedule.stops[idx], directionKey, directionName: schedule.name, busNo: trip.busNo, stopIndex: idx, label };
+                        }
+                    });
+                });
+            });
+
+            // If none left today, use the earliest time tomorrow
+            let isTomorrow = false;
+            if (!best) {
+                let earliest = null;
+                Object.entries(busSchedules).forEach(([directionKey, schedule]) => {
+                    schedule.trips.forEach(trip => {
+                        trip.times.forEach((label, idx) => {
+                            const whenToday = parseTimeToDate(label, now);
+                            if (!whenToday) return;
+                            if (!earliest || whenToday < earliest.when) {
+                                const tmr = new Date(now);
+                                tmr.setDate(now.getDate() + 1);
+                                const whenTomorrow = parseTimeToDate(label, tmr);
+                                earliest = { when: whenTomorrow, stop: schedule.stops[idx], directionKey, directionName: schedule.name, busNo: trip.busNo, stopIndex: idx, label };
+                            }
+                        });
+                    });
+                });
+                if (earliest) {
+                    best = earliest;
+                    isTomorrow = true;
+                }
+            }
+
+            const nextBusInfo = document.getElementById('nextBusInfo');
+            const nextBusTimeEl = document.getElementById('nextBusTime');
+
+            if (best && nextBusInfo && nextBusTimeEl) {
+                // Highlight cell only if the bus is today
+                if (!isTomorrow) {
+                    const table = document.getElementById(best.directionKey);
+                    if (table) {
+                        const rows = table.getElementsByTagName('tr');
+                        if (rows.length > best.stopIndex + 1) {
+                            const cells = rows[best.stopIndex + 1].getElementsByTagName('td');
+                            for (let i = 1; i < cells.length; i++) {
+                                if (cells[i].textContent.trim() === best.label) {
+                                    cells[i].classList.add('next-bus');
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const options = { hour: 'numeric', minute: '2-digit', hour12: true };
+                const timeStr = best.when.toLocaleTimeString('en-US', options);
+                nextBusInfo.textContent = `${best.stop} (${best.directionName} • ${best.busNo})`;
+                nextBusTimeEl.textContent = `${isTomorrow ? 'Tomorrow' : 'Departs at'} ${timeStr} • ${formatTimeUntil(best.when)}`;
+            } else if (nextBusInfo && nextBusTimeEl) {
+                nextBusInfo.textContent = 'No upcoming buses';
+                nextBusTimeEl.textContent = '';
+            }
+
+            // Also compute next per-direction and display in the new section
+            // Removed - next bus info section removed for compact layout
+        }
+        
+        // Format time until next bus
+        function formatTimeUntil(futureDate) {
+            const now = new Date();
+            const diffMs = futureDate - now;
+            const diffMins = Math.round(diffMs / 60000);
+            
+            if (diffMins < 1) return 'Leaving now';
+            if (diffMins < 60) return `In ${diffMins} minute${diffMins === 1 ? '' : 's'}`;
+            
+            const hours = Math.floor(diffMins / 60);
+            const mins = diffMins % 60;
+            return `In ${hours}h ${mins}m`;
+        }
+        
+        // Refresh function
+        function refreshSchedule() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            if (refreshBtn) {
+                refreshBtn.disabled = true;
+                refreshBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Refreshing...';
+                
+                // Simulate refresh delay
+                setTimeout(() => {
+                    loadBusSchedules();
+                    refreshBtn.disabled = false;
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+                    showToast('Schedule refreshed', 'success');
+                }, 800);
+            }
+        }
+
+        // Initialize Leaflet map with markers and route
+        function initBusMap() {
+            const mapEl = document.getElementById('busMap');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            // Create map centered between the stops
+            const map = L.map('busMap');
+
+            // Add OpenStreetMap tile layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Add markers for each stop
+            const markers = busStops.map(stop =>
+                L.marker(stop.coords).addTo(map).bindPopup(`<strong>${stop.name}</strong>`)
+            );
+
+            // Draw two polylines representing directions
+            const routeCityToCampus = L.polyline(busStops.map(s => s.coords), { color: '#0d6efd', weight: 4, opacity: 0.8 }).addTo(map);
+            const routeCampusToCity = L.polyline(busStops.map(s => s.coords).slice().reverse(), { color: '#8cc63f', weight: 4, opacity: 0.6, dashArray: '6 6' }).addTo(map);
+
+            // Fit map to show all markers/routes
+            const group = new L.featureGroup(markers.concat([routeCityToCampus, routeCampusToCity]));
+            map.fitBounds(group.getBounds().pad(0.2));
+
+            // Handle map size after tab/layout changes
+            setTimeout(() => map.invalidateSize(), 300);
+        }
+
+        // Clear stop selection
+        function clearStopSelection(direction) {
+            const select = document.getElementById(`${direction}StopSelect`);
+            const stopInfo = document.getElementById(`${direction}StopInfo`);
+            const table = document.getElementById(direction);
+            
+            // Clear selection
+            select.value = '';
+            stopInfo.classList.add('d-none');
+            
+            // Remove highlighting from table
+            if (table) {
+                const rows = table.querySelectorAll('tbody tr');
+                rows.forEach(row => row.classList.remove('table-warning', 'selected-stop'));
+            }
+        }
+
+        // Highlight selected stop in table
+        function highlightStopInTable(direction, stopName) {
+            const table = document.getElementById(direction);
+            if (!table || !stopName) return;
+            
+            // Clear previous highlights
+            const rows = table.querySelectorAll('tbody tr');
+            rows.forEach(row => row.classList.remove('table-warning', 'selected-stop'));
+            
+            // Find and highlight the selected stop row
+            const stops = busSchedules[direction].stops;
+            const stopIndex = stops.indexOf(stopName);
+            
+            if (stopIndex !== -1 && rows[stopIndex]) {
+                rows[stopIndex].classList.add('table-warning', 'selected-stop');
+                // Scroll the row into view
+                rows[stopIndex].scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+        }
+
+        // Enhanced stop selection handler
+        function handleStopSelection(direction, selectedStop) {
+            const stopInfo = document.getElementById(`${direction}StopInfo`);
+            const stopTimes = document.getElementById(`${direction}StopTimes`);
+            const stops = busSchedules[direction].stops;
+            
+            if (selectedStop) {
+                // Show stop info panel
+                stopInfo.classList.remove('d-none');
+                
+                // Get stop index and times
+                const stopIndex = stops.indexOf(selectedStop);
+                const times = busSchedules[direction].trips.map(trip => {
+                    const time = trip.times[stopIndex];
+                    return time ? `<span class="badge bg-nstu me-2">${trip.busNo}</span>${time}` : '';
+                }).filter(time => time);
+                
+                // Display times with better formatting
+                if (times.length > 0) {
+                    stopTimes.innerHTML = `
+                        <div class="row g-2">
+                            ${times.map(time => `<div class="col-md-6">${time}</div>`).join('')}
+                        </div>
+                    `;
+                } else {
+                    stopTimes.innerHTML = '<span class="text-muted">No scheduled times for this stop.</span>';
+                }
+                
+                // Highlight in table
+                highlightStopInTable(direction, selectedStop);
+                
+                // Show success message
+                showToast(`Selected stop: ${selectedStop}`, 'success');
+            } else {
+                stopInfo.classList.add('d-none');
+                highlightStopInTable(direction, null);
+            }
+        }
+
+        // Build stop dropdowns with better organization
+        function buildStopDropdowns() {
+            const directions = ['cityToCampus', 'campusToCity'];
+            
+            directions.forEach(direction => {
+                const select = document.getElementById(`${direction}StopSelect`);
+                if (!select) return;
+                
+                const stops = busSchedules[direction].stops;
+                const directionName = direction === 'cityToCampus' ? 'City → Campus' : 'Campus → City';
+                
+                // Clear existing options except the first one
+                select.innerHTML = `<option value="">Select a stop to highlight timings...</option>`;
+                
+                // Add stops as options
+                stops.forEach((stop, index) => {
+                    const option = document.createElement('option');
+                    option.value = stop;
+                    option.textContent = `${index + 1}. ${stop}`;
+                    select.appendChild(option);
+                });
+                
+                // Add event listener
+                select.addEventListener('change', (e) => {
+                    handleStopSelection(direction, e.target.value);
+                });
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user name if available
+            const userName = localStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('userName').textContent = userName;
+            }
+
+            // Render initial schedules
+            renderSchedule('campusToCity');
+            renderSchedule('cityToCampus');
+
+            // Set up event listeners
+            document.getElementById('refreshBtn')?.addEventListener('click', refreshSchedule);
+
+            // Update time every minute
+            setInterval(highlightCurrentTime, 60000);
+
+            // Initial highlight
+            highlightCurrentTime();
+
+            // Initialize the map
+            initBusMap();
+
+            // Direction buttons
+            const directionButtons = document.querySelectorAll('.direction-btn');
+            directionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const direction = button.getAttribute('data-direction');
+                    directionButtons.forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    document.querySelectorAll('.schedule-card').forEach(card => card.style.display = 'none');
+                    document.getElementById(`${direction}Card`).style.display = 'block';
+                });
+            });
+
+            // Build stop dropdowns
+            buildStopDropdowns();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NSTU Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    
+    
+</head>
+<body class="with-fixed-header">
+    <!-- Toast Container -->
+    <div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1090"></div>
+    
+    <!-- Shared Header + Navigation -->
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo-container">
+                    <a href="../index.html" class="text-decoration-none d-flex align-items-center">
+                        <svg class="nstu-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80">
+                            <circle cx="50" cy="50" r="45" fill="#006a4e" />
+                            <path d="M50 20 L72 40 L65 50 L75 60 L50 80 L25 60 L35 50 L28 40 Z" fill="#8cc63f" />
+                            <text x="50" y="52" text-anchor="middle" fill="white" font-size="12">NSTU</text>
+                        </svg>
+                        <div class="ms-3 text-white">
+                            <h1 class="mb-0">NSTU Smart Campus Assistant</h1>
+                            <p class="mb-0">Intelligent Campus Management System</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div id="userInfo">
+                    <span class="user-welcome text-white me-3">Welcome Dear Student, <span id="userName">User</span></span>
+                    <button class="btn btn-outline-light btn-sm" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-home"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alarm.html"><i class="fas fa-bell"></i> Alarms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bus.html"><i class="fas fa-bus"></i> Bus Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html"><i class="fas fa-book"></i> Routine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="holiday.html"><i class="fas fa-calendar-alt"></i> Holidays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Welcome Banner -->
+        <div class="alert alert-nstu mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Welcome back, <span id="userName">Student</span>!</h4>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-light text-nstu">ID: <span id="studentId">2023-XXX-XXX</span></span>
+                    <span class="badge bg-light text-nstu">Dept: <span id="department">CSE</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="quick-stats mb-4">
+            <div class="stat-card">
+                <i class="fas fa-calendar-day"></i>
+                <h3 id="dayOfWeek">Monday</h3>
+                <p class="text-muted mb-0" id="currentDate">September 20, 2023</p>
+            </div>
+            <div class="stat-card" id="activeCoursesCard">
+                <i class="fas fa-book"></i>
+                <h3 id="totalCourses">5</h3>
+                <p class="text-muted mb-0">Active Courses</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <h3 id="pendingAssignments">3</h3>
+                <p class="text-muted mb-0">Pending Assignments</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-bell"></i>
+                <h3 id="unreadNotices">2</h3>
+                <p class="text-muted mb-0">New Notices</p>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation and Content -->
+        <div class="dashboard-widget mb-4">
+            <div class="widget-header">
+                <h5 class="mb-0">Dashboard Navigation</h5>
+            </div>
+            <div class="widget-body p-0">
+                <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule" type="button" role="tab" aria-controls="schedule" aria-selected="true">Schedule</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="assignments-tab" data-bs-toggle="tab" data-bs-target="#assignments" type="button" role="tab" aria-controls="assignments" aria-selected="false">Assignments</button>
+                    </li>
+                </ul>
+                <!-- External Feature Links -->
+                <div class="px-3 py-2 border-bottom bg-light">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="https://nstu.edu.bd/notice.html" data-mini-title="NSTU Notices"><i class="fas fa-bullhorn me-1"></i> Notices</a>
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="https://nstu.edu.bd/forms_and_downloads.html" data-mini-title="Forms & Downloads"><i class="fas fa-file-alt me-1"></i> Forms & Downloads</a>
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="blood-donation.html" data-mini-title="Blood Donation"><i class="fas fa-droplet me-1"></i> Blood Donation</a>
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="buy-sell.html" data-mini-title="Buy & Sell"><i class="fas fa-store me-1"></i> Buy & Sell</a>
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="mess-finder.html" data-mini-title="Mess Finder"><i class="fas fa-utensils me-1"></i> Mess Finder</a>
+                        <a class="btn btn-outline-nstu btn-sm" href="#" data-mini-url="tuition.html" data-mini-title="Tuition Manager"><i class="fas fa-user-graduate me-1"></i> Tuition Manager</a>
+                    </div>
+                </div>
+                <div class="tab-content" id="dashboardTabContent">
+                    <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+                        <div id="schedule-content"></div>
+                    </div>
+                    <div class="tab-pane fade" id="assignments" role="tabpanel" aria-labelledby="assignments-tab">
+                        <div id="assignments-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-8">
+                <!-- Quick Actions -->
+                <div class="card dashboard-widget mb-4">
+                    <div class="widget-header">
+                        <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                    </div>
+                    <div class="widget-body">
+                        <div class="row g-3">
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="routine.html" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-calendar-alt fa-2x mb-2 d-block"></i>
+                                    Class Routine
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="bus.html" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-bus fa-2x mb-2 d-block"></i>
+                                    Bus Schedule
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="#" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-book-open fa-2x mb-2 d-block"></i>
+                                    Course Materials
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="#" class="btn btn-outline-nstu w-100 h-100 py-3" data-mini-url="https://wttr.in/Noakhali" data-mini-title="Noakhali Weather">
+                                    <i class="fas fa-cloud-sun fa-2x mb-2 d-block"></i>
+                                    Weather (Noakhali)
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button type="button" id="openCurriculumBtn" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-layer-group fa-2x mb-2 d-block"></i>
+                                    Curriculum Selector
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button type="button" id="openUniGuideBtn" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-university fa-2x mb-2 d-block"></i>
+                                    University Guide
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button class="btn btn-outline-nstu w-100 h-100 py-3" id="quickResultBtn">
+                                    <i class="fas fa-chart-line fa-2x mb-2 d-block"></i>
+                                    Quick Results
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="#" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-tasks fa-2x mb-2 d-block"></i>
+                                    Assignments
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="#" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-money-bill-wave fa-2x mb-2 d-block"></i>
+                                    Payments
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="#" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-calendar-check fa-2x mb-2 d-block"></i>
+                                    Attendance
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <a href="settings.html" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-cog fa-2x mb-2 d-block"></i>
+                                    Settings
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button type="button" id="openClubsBtn" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-users fa-2x mb-2 d-block"></i>
+                                    Clubs & Societies
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button type="button" id="openTouristPlacesBtn" class="btn btn-outline-nstu w-100 h-100 py-3">
+                                    <i class="fas fa-map-marked-alt fa-2x mb-2 d-block"></i>
+                                    Tourist Places
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <button type="button" class="btn btn-outline-nstu w-100 h-100 py-3" 
+                                        data-mini-window 
+                                        data-mini-url="http://172.20.21.22/live_tv.php?key=1" 
+                                        data-mini-title="Live TV Server">
+                                    <i class="fas fa-tv fa-2x mb-2 d-block"></i>
+                                    Live TV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- Upcoming Deadlines -->
+                <div class="card dashboard-widget mb-4">
+                    <div class="widget-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Upcoming Deadlines</h5>
+                        <a href="#" class="btn btn-sm btn-nstu">View All</a>
+                    </div>
+                    <div class="widget-body p-0" id="upcomingDeadlines">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Data Structures Assignment</h6>
+                                        <small class="text-muted">CSE 2101</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-danger">Tomorrow</span>
+                                        <div class="text-muted small">11:59 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Database Project</h6>
+                                        <small class="text-muted">CSE 3103</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-warning text-dark">In 3 days</span>
+                                        <div class="text-muted small">11:59 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Algorithms Quiz</h6>
+                                        <small class="text-muted">CSE 3201</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-info">Next Week</span>
+                                        <div class="text-muted small">10:00 AM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Announcements -->
+                <div class="card dashboard-widget">
+                    <div class="widget-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-bullhorn me-2"></i>Recent Announcements</h5>
+                        <a href="https://nstu.edu.bd/notice.html" target="_blank" rel="noopener" class="btn btn-sm btn-nstu">View All</a>
+                    </div>
+                    <div class="widget-body p-0" id="recentAnnouncements">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item">
+                                <div class="announcement-item">
+                                    <h6 class="mb-1">Midterm Exam Schedule</h6>
+                                    <p class="mb-1 small">The midterm exam schedule has been published. Please check the notice board for details.</p>
+                                    <div class="announcement-date">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="announcement-item">
+                                    <h6 class="mb-1">Campus Network Maintenance</h6>
+                                    <p class="mb-1 small">Scheduled maintenance on the campus network will occur this Friday from 10 PM to 2 AM.</p>
+                                    <div class="announcement-date">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="announcement-item">
+                                    <h6 class="mb-1">Career Fair 2023</h6>
+                                    <p class="mb-1 small">Register now for the annual NSTU Career Fair happening next month.</p>
+                                    <div class="announcement-date">3 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curriculum Selector Modal -->
+    <div class="modal fade" id="curriculumModal" tabindex="-1" aria-labelledby="curriculumModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="curriculumModalTitle">Curriculum Selector</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="curriculumModalBody">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- University Guide Modal -->
+    <div class="modal fade" id="uniGuideModal" tabindex="-1" aria-labelledby="uniGuideModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="uniGuideModalTitle">University Guide</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="uniGuideModalBody">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clubs Modal -->
+    <div class="modal fade" id="clubsModal" tabindex="-1" aria-labelledby="clubsModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="clubsModalTitle">Student Clubs & Organizations</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="clubsModalBody">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tourist Places Modal -->
+    <div class="modal fade" id="touristPlacesModal" tabindex="-1" aria-labelledby="touristPlacesModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="touristPlacesModalTitle">Tourist Places in Noakhali</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="touristPlacesModalBody">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content border-nstu">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="resultModalTitle">
+              <i class="fas fa-chart-line me-2"></i>Quick Results
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="resultModalBody">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University  2023 - All Rights Reserved</p>
+            <p class="text-muted mb-0"><small>Academic Office: <a href="tel:01819505957" class="text-decoration-none">01819-505957</a></small></p>
+        </div>
+    </footer>
+    
+    <!-- Mini Window Modal -->
+    <div class="modal fade" id="miniWindowModal" tabindex="-1" aria-labelledby="miniWindowTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="miniWindowTitle">Mini Window</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <iframe id="miniWindowFrame" src="" style="width:100%; height:70vh; border:0;" title="Mini Window"></iframe>
+            <div id="miniWindowSpinner" class="d-flex justify-content-center align-items-center" style="display: none;">
+                <div class="spinner-border text-nstu" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <!-- Inline content container for internal popups (Guide, Curriculum, Clubs, etc.) -->
+            <div id="miniInlineContainer" class="p-0" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Dashboard JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize mobile menu directly (no need to load header)
+            if (typeof initMobileMenu === 'function') {
+                initMobileMenu();
+            }
+
+            // Safely parse user data with error handling
+            let user = {};
+            try {
+                const userData = localStorage.getItem('userData'); // Changed from 'user' to 'userData'
+                if (userData) {
+                    user = JSON.parse(userData);
+                    console.log('User data loaded:', user); // Debug log
+                }
+            } catch (error) {
+                console.error('Error parsing user data:', error);
+                // Clear invalid user data
+                localStorage.removeItem('userData');
+                // Redirect to login if user data is corrupted
+                if (typeof showToast === 'function') {
+                    showToast('Session error. Please log in again.', 'warning');
+                } else {
+                    console.warn('Session error. Please log in again.');
+                }
+                setTimeout(function(){ window.location.href = '../index.html'; }, 2000);
+                return;
+            }
+
+            // Update user info if available - matching the actual data structure from login.php
+            if (user && user.name) {
+                const el = document.getElementById('userName');
+                if (el) el.textContent = user.name.split(' ')[0];
+            }
+            if (user && user.studentId) {
+                const el = document.getElementById('studentId');
+                if (el) el.textContent = user.studentId;
+            }
+            // Remove department check since it's not in the user object
+            // Add user type if needed
+            if (user && user.type) {
+                const el = document.getElementById('userType');
+                if (el) el.textContent = user.type;
+            }
+
+            // Set current date and day
+            const now = new Date();
+            const dayEl = document.getElementById('dayOfWeek');
+            const dateEl = document.getElementById('currentDate');
+            if (dayEl) dayEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+            if (dateEl) dateEl.textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Reflect Active Curriculum in Active Courses stat, if set
+            try {
+                const selStr = localStorage.getItem('activeCurriculum');
+                if (selStr) {
+                    const sel = JSON.parse(selStr);
+                    if (sel && sel.dept === 'ICE' && sel.year && sel.term && typeof iceCurriculum !== 'undefined') {
+                        const yearData = iceCurriculum.years[sel.year];
+                        const termData = yearData && yearData.terms ? yearData.terms[sel.term] : null;
+                        if (termData && termData.courses) {
+                            const countEl = document.getElementById('totalCourses');
+                            if (countEl) countEl.textContent = termData.courses.length.toString();
+                        }
+                    }
+                }
+            } catch(_) { /* ignore */ }
+
+            // Load today's schedule
+            loadTodaysSchedule();
+        
+            // Initialize internal tab content loaders and iframe tabs
+            initDashboardTabs();
+        
+            // Set up event listeners
+            setupEventListeners();
+
+            // Bind mini-window links
+            bindMiniWindowLinks();
+
+            // Bind Pending Assignments stat-card to scroll to Upcoming Deadlines
+            const pendingAssignmentsCard = document.querySelector('.stat-card .fa-tasks')?.parentElement;
+            if (pendingAssignmentsCard) {
+                pendingAssignmentsCard.addEventListener('click', function() {
+                    const upcomingDeadlinesSection = document.querySelector('.card.dashboard-widget .fa-clock')?.closest('.card.dashboard-widget');
+                    if (upcomingDeadlinesSection) {
+                        upcomingDeadlinesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            // Bind New Notices stat-card to scroll to Recent Announcements
+            const newNoticesCard = document.querySelector('.stat-card .fa-bell')?.parentElement;
+            if (newNoticesCard) {
+                newNoticesCard.addEventListener('click', function() {
+                    const recentAnnouncementsSection = document.querySelector('.card.dashboard-widget .fa-bullhorn')?.closest('.card.dashboard-widget');
+                    if (recentAnnouncementsSection) {
+                        recentAnnouncementsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            function loadTodaysSchedule() {
+                // Show loading state
+                var container = document.getElementById('todaysSchedule');
+                if (container) {
+                    container.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin me-2"></i> Loading today\'s schedule...</div>';
+                }
+                // Use demo schedule to avoid backend dependency
+                renderDemoSchedule();
+            }
+
+            function renderSchedule(schedule) {
+                const container = document.getElementById('todaysSchedule');
+                if (!container) return;
+
+                const now = new Date();
+                const currentTime = now.getHours() * 100 + now.getMinutes();
+                let nextClassFound = false;
+
+                let html = '';
+                schedule.forEach(function(cls) {
+                    const startTime = cls.start_time;
+                    const endTime = cls.end_time;
+                    var startParts = startTime.split(':');
+                    var endParts = endTime.split(':');
+                    var startHour = startParts[0];
+                    var startMinute = startParts[1];
+                    var endHour = endParts[0];
+                    var endMinute = endParts[1];
+
+                    const classStart = parseInt(startHour) * 100 + parseInt(startMinute);
+                    const classEnd = parseInt(endHour) * 100 + parseInt(endMinute);
+
+                    let statusClass = '';
+                    if (currentTime >= classStart && currentTime <= classEnd) {
+                        statusClass = 'bg-nstu-light';
+                    } else if (currentTime < classStart && !nextClassFound) {
+                        statusClass = 'border-start border-3 border-nstu';
+                        nextClassFound = true;
+                    }
+
+                    html += `
+                        <div class="class-item ${statusClass} p-3 rounded">
+                            <div class="d-flex align-items-center">
+                                <div class="class-time text-center me-3" style="min-width: 120px;">
+                                    <div class="fw-bold">${formatTime(startTime)}</div>
+                                    <small class="text-muted">${formatTime(endTime)}</small>
+                                </div>
+                                <div class="class-details flex-grow-1">
+                                    <h6 class="mb-1">${cls.course_code} - ${cls.course_name}</h6>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-${cls.class_type === 'lab' ? 'info' : 'primary'}">${cls.class_type}</span>
+                                        <span class="class-room">${cls.room}</span>
+                                    </div>
+                                </div>
+                                <div class="ms-2">
+                                    <i class="fas fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            }
+
+            function renderDemoSchedule() {
+                // Fallback demo data if API fails
+                const today = new Date().getDay();
+                const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+                const todayName = days[today];
+
+                const schedule = {
+                    monday: [
+                        { course_code: 'CSE 2101', course_name: 'Data Structures', start_time: '09:00', end_time: '10:30', room: '810', class_type: 'lecture' },
+                        { course_code: 'CSE 2103', course_name: 'Database Systems', start_time: '11:00', end_time: '12:30', room: 'Lab-1', class_type: 'lab' },
+                        { course_code: 'MATH 2107', course_name: 'Discrete Math', start_time: '14:00', end_time: '15:30', room: '809', class_type: 'lecture' }
+                    ],
+                    tuesday: [
+                        { course_code: 'CSE 2105', course_name: 'Algorithms', start_time: '10:00', end_time: '11:30', room: '810', class_type: 'lecture' },
+                        { course_code: 'CSE 2107', course_name: 'Computer Networks', start_time: '12:00', end_time: '13:30', room: 'Lab-2', class_type: 'lab' }
+                    ],
+                    wednesday: [
+                        { course_code: 'CSE 2101', course_name: 'Data Structures', start_time: '09:00', end_time: '10:30', room: '810', class_type: 'tutorial' },
+                        { course_code: 'EEE 2101', course_name: 'Electronics', start_time: '11:00', end_time: '12:30', room: 'Lab-3', class_type: 'lab' },
+                        { course_code: 'MATH 2107', course_name: 'Discrete Math', start_time: '14:00', end_time: '15:30', room: '809', class_type: 'lecture' }
+                    ],
+                    thursday: [
+                        { course_code: 'CSE 2105', course_name: 'Algorithms', start_time: '10:00', end_time: '11:30', room: '810', class_type: 'lecture' },
+                        { course_code: 'CSE 2103', course_name: 'Database Systems', start_time: '12:00', end_time: '13:30', room: 'Lab-1', class_type: 'lab' }
+                    ],
+                    friday: [
+                        { course_code: 'CSE 2107', course_name: 'Computer Networks', start_time: '09:00', end_time: '10:30', room: '810', class_type: 'lecture' },
+                        { course_code: 'EEE 2101', course_name: 'Electronics', start_time: '11:00', end_time: '12:30', room: '809', class_type: 'lecture' }
+                    ],
+                    saturday: [],
+                    sunday: []
+                };
+
+                const todaySchedule = schedule[todayName] || [];
+                renderSchedule(todaySchedule);
+            }
+
+            // Helper function to format time
+            function formatTime(timeString) {
+                const [hour, minute] = timeString.split(':');
+                const hour12 = parseInt(hour) % 12 || 12;
+                const ampm = parseInt(hour) < 12 ? 'AM' : 'PM';
+                return `${hour12}:${minute} ${ampm}`;
+            }
+            
+            function initDashboardTabs() {
+                // Internal tabs content
+                const scheduleTab = document.getElementById('schedule-tab');
+                const assignmentsTab = document.getElementById('assignments-tab');
+                if (scheduleTab) {
+                    scheduleTab.addEventListener('shown.bs.tab', function () {
+                        const sc = document.getElementById('schedule-content');
+                        if (sc) {
+                            sc.innerHTML = `
+                                <h5 class="mb-3">Today's Schedule</h5>
+                                <div class="upcoming-classes p-3" id="todaysSchedule">
+                                    <div class="text-center py-4 text-muted">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>
+                                        Loading today's schedule...
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        loadTodaysSchedule();
+                    });
+                }
+                if (assignmentsTab) {
+                    assignmentsTab.addEventListener('shown.bs.tab', function () {
+                        const ac = document.getElementById('assignments-content');
+                        if (ac) {
+                            ac.innerHTML = `
+                                <h5 class="mb-3">Assignments</h5>
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="mb-1">Data Structures Assignment</h6>
+                                                <small class="text-muted">CSE 2101</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="badge bg-danger">Tomorrow</span>
+                                                <div class="text-muted small">11:59 PM</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    });
+                }
+                // (Notices is now an external link; no tab handler needed)
+                
+                // External tabs via iframe (lazy-load src)
+                const iframeTabs = [
+                    { tabId: 'blood-donation-tab', iframeId: 'iframe-blood-donation' },
+                    { tabId: 'buy-sell-tab', iframeId: 'iframe-buy-sell' },
+                    { tabId: 'mess-finder-tab', iframeId: 'iframe-mess-finder' },
+                    { tabId: 'tuition-manager-tab', iframeId: 'iframe-tuition' },
+                ];
+                
+                function autoResizeIframe(iframe) {
+                    try {
+                        const doc = iframe.contentWindow.document;
+                        const newHeight = Math.max(
+                            doc.body.scrollHeight,
+                            doc.documentElement.scrollHeight
+                        );
+                        iframe.style.height = (newHeight + 20) + 'px';
+                    } catch (e) {
+                        // silently ignore if cross-origin (shouldn't be the case here)
+                    }
+                }
+                
+                // Helper to set iframe src if not yet loaded
+                function ensureIframeLoaded(iframeId) {
+                    const iframe = document.getElementById(iframeId);
+                    if (!iframe) return;
+                    if (!iframe.src) {
+                        const url = iframe.getAttribute('data-src');
+                        try { console.debug('Loading iframe:', iframeId, url); } catch(_) {}
+                        iframe.src = url;
+                        iframe.addEventListener('load', function onLoad() {
+                            autoResizeIframe(iframe);
+                            iframe.removeEventListener('load', onLoad);
+                        });
+                    } else {
+                        autoResizeIframe(iframe);
+                    }
+                }
+
+                // Bind both shown and click (fallback) to improve reliability
+                iframeTabs.forEach(function(item) {
+                    var tabId = item.tabId;
+                    var iframeId = item.iframeId;
+                    var el = document.getElementById(tabId);
+                    if (!el) return;
+                    el.addEventListener('shown.bs.tab', function () {
+                        ensureIframeLoaded(iframeId);
+                    });
+                    el.addEventListener('click', function () {
+                        ensureIframeLoaded(iframeId);
+                    });
+                });
+                
+                // Show first tab by default (triggers schedule load)
+                const firstTab = new bootstrap.Tab(document.getElementById('schedule-tab'));
+                firstTab.show();
+
+                // If a non-schedule pane is already active (cached state), ensure iframe loads
+                const activePane = document.querySelector('.tab-pane.active.show');
+                if (activePane) {
+                    const map = {
+                        'blood-donation': 'iframe-blood-donation',
+                        'buy-sell': 'iframe-buy-sell',
+                        'mess-finder': 'iframe-mess-finder',
+                        'tuition-manager': 'iframe-tuition'
+                    };
+                    if (map[activePane.id]) {
+                        ensureIframeLoaded(map[activePane.id]);
+                    }
+                }
+            }
+            
+            function setupEventListeners() {
+                // Add any additional event listeners here
+            }
+
+            // Mini window helpers
+
+            function bindMiniWindowLinks() {
+                const links = document.querySelectorAll('[data-mini-url]');
+                links.forEach(function(link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const url = this.getAttribute('data-mini-url');
+                        const title = this.getAttribute('data-mini-title') || 'Preview';
+                        // Always open in modal window as before
+                        openMiniWindow(url, title);
+                    });
+                });
+            }
+
+            function openMiniWindow(url, title) {
+                const frame = document.getElementById('miniWindowFrame');
+                const spinner = document.getElementById('miniWindowSpinner');
+                const inlineContainer = document.getElementById('miniInlineContainer');
+                const titleEl = document.getElementById('miniWindowTitle');
+                const modalEl = document.getElementById('miniWindowModal');
+                if (titleEl) titleEl.textContent = title;
+
+                // Hide inline content and show spinner/iframe for external URLs
+                if (inlineContainer) inlineContainer.style.display = 'none';
+                if (frame) frame.style.display = 'none';
+                if (spinner) spinner.style.display = 'flex';
+                if (frame) frame.src = '';
+
+                const modal = modalEl ? new bootstrap.Modal(modalEl) : null;
+                if (modal) modal.show();
+
+                let loaded = false;
+                if (frame) {
+                    frame.onload = () => {
+                        loaded = true;
+                        if (spinner) spinner.style.display = 'none';
+                        frame.style.display = 'block';
+                    };
+                    frame.src = url;
+                }
+            }
+            
+            // ==============================
+            // Curriculum Selector (Inline Modal)
+            // ==============================
+            const iceCurriculum = {
+              shortName: 'ICE',
+              years: {
+                '1': { name: 'First Year', terms: {
+                  '1': { name: 'First Term', courses: [
+                    { code: 'ICE–1101', title: 'Information Technology Fundamentals', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1103', title: 'Electrical Circuits', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1105', title: 'Introduction to Programming Environment', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'PHY–1103', title: 'Physics', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'HUM–1105', title: 'Economics', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'ENG–1109', title: 'Technical & Communication English', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'MATH–1111', title: 'Differential and Integral Calculus', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1102', title: 'Information Technology Fundamentals Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–1104', title: 'Electrical Circuits Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–1108', title: 'Engineering Drawing (Lab)', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 17, lab: 3, credit: 20.00 } },
+                  '2': { name: 'Second Term', courses: [
+                    { code: 'ICE–1201', title: 'Electronics-I (Semiconductor, Diodes & Transistor)', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1203', title: 'Discrete Mathematics', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1205', title: 'Computer Programming with C', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'HUM–1207', title: 'Financial and Managerial Accounting', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'MATH–1211', title: 'Linear Algebra, Geometry and Trigonometry', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–1202', title: 'Electronics-I Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–1206', title: 'Programming with C Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–1200', title: 'Seminar/Viva–Voce', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 14, lab: 3, credit: 17.00 } }
+                }},
+                '2': { name: 'Second Year', terms: {
+                  '1': { name: 'First Term', courses: [
+                    { code: 'ICE–2101', title: 'Electronics-II (Electronic Devices & Circuits)', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2103', title: 'Object Oriented Programming (C++)', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2105', title: 'Data Structure', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2107', title: 'Computer Organization & Architecture', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2109', title: 'Digital Logic Design', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'MATH–2113', title: 'Vector, Matrix & Numerical Analysis', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2102', title: 'Electronics-II Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2104', title: 'OOP (C++) Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2106', title: 'Data Structure Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2110', title: 'Digital Logic Design Lab', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 18, lab: 4, credit: 22.00 } },
+                  '2': { name: 'Second Term', courses: [
+                    { code: 'ICE–2201', title: 'Programming with Java', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2203', title: 'Data Communication', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2205', title: 'Algorithm Design & Analysis', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2207', title: 'Database Management Systems', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2209', title: 'Electromagnetic Fields & Waves', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'MATH–2211', title: 'Laplace, Fourier Series & Complex Variables', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–2202', title: 'Java Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2204', title: 'Data Communication Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2206', title: 'Algorithm Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICT–2208', title: 'DBMS Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–2200', title: 'Seminar/Viva–Voce', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 17, lab: 5, credit: 22.00 } }
+                }},
+                '3': { name: 'Third Year', terms: {
+                  '1': { name: 'First Term', courses: [
+                    { code: 'ICE–3101', title: 'Microprocessor & Interfacing', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3103', title: 'Microwave Engineering', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3105', title: 'Operating System', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3107', title: 'Signals & Systems', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3109', title: 'Peripheral Interfacing & Embedded System', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'MATH–3113', title: 'Statistics', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3102', title: 'Microprocessor Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3104', title: 'Microwave Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3106', title: 'OS Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3108', title: 'Signals & Systems Lab', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 18, lab: 4, credit: 22.00 } },
+                  '2': { name: 'Second Term', courses: [
+                    { code: 'ICE–3201', title: 'Digital Signal Processing', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3203', title: 'Internet & Web Programming', theory: 2, lab: 0, credit: 2.00 },
+                    { code: 'ICE–3205', title: 'Computer Networks', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3207', title: 'System Analysis & Design', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3202', title: 'DSP Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3204', title: 'Web Programming Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3206', title: 'Networking Planning & Design Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–3200', title: 'Industrial Training & Seminar/Viva', theory: 0, lab: 2, credit: 2.00 },
+                    { code: 'ICE–3209/11/13', title: 'Option–I (One course)', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–3210/12/14', title: 'Option–I Lab', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 14, lab: 6, credit: 20.00 },
+                  notes: [
+                    'Option–I (Choose one):',
+                    'ICE–3209 & ICE–3210 → Computer Graphics + Lab',
+                    'ICE–3211 & ICE–3212 → VLSI Design + Lab',
+                    'ICE–3213 & ICE–3214 → Another elective (not fully listed)'
+                  ] }
+                }},
+                '4': { name: 'Fourth Year', terms: {
+                  '1': { name: 'First Term', courses: [
+                    { code: 'ICE–4101', title: 'Artificial Intelligence & Neural Networks', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4103', title: 'Software Engineering', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4105', title: 'Antenna & Satellite Communication', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4107', title: 'Wireless & Mobile Communication', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4109', title: 'Simulation & Modeling', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4102', title: 'AI & NN Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4104', title: 'Software Eng. Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4106', title: 'Antenna & Satellite Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4108', title: 'Wireless & Mobile Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4110', title: 'Project & Thesis', theory: 0, lab: 2, credit: 2.00 }
+                  ], totals: { theory: 15, lab: 6, credit: 21.00 } },
+                  '2': { name: 'Second Term', courses: [
+                    { code: 'ICE–4201', title: 'Optical Communication', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4203', title: 'Cryptography & Information Security', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4205', title: 'Multimedia Communication', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4202', title: 'Optical Communication Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4204', title: 'Cryptography Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4206', title: 'Multimedia Lab', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4218', title: 'Project & Thesis', theory: 0, lab: 4, credit: 4.00 },
+                    { code: 'ICE–4200', title: 'Seminar/Viva–Voce', theory: 0, lab: 1, credit: 1.00 },
+                    { code: 'ICE–4207/09/11/13/15', title: 'Option–II (One course)', theory: 3, lab: 0, credit: 3.00 },
+                    { code: 'ICE–4208/10/12/14/16', title: 'Option–II Lab', theory: 0, lab: 1, credit: 1.00 }
+                  ], totals: { theory: 9, lab: 8, credit: 20.00 } }
+                }}
+              }
+            };
+
+            function openCurriculumSelector() {
+              const modalEl = document.getElementById('curriculumModal');
+              const bodyEl = document.getElementById('curriculumModalBody');
+              if (!modalEl || !bodyEl) return;
+
+              bodyEl.innerHTML = `
+                <div class="dashboard-widget mb-0">
+                  <div class="widget-header nstu-green d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-layer-group me-2"></i>Curriculum Selector</h5>
+                  </div>
+                  <div class="widget-body p-3">
+                    <div class="row g-2 align-items-end">
+                      <div class="col-sm-4">
+                        <label class="form-label">Department</label>
+                        <select id="currDept" class="form-select form-select-sm">
+                          <option value="ICE" selected>ICE</option>
+                          <option value="CSE" disabled>CSE (coming)</option>
+                          <option value="EEE" disabled>EEE (coming)</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-4">
+                        <label class="form-label">Year</label>
+                        <select id="currYear" class="form-select form-select-sm">
+                          <option value="1">1st</option>
+                          <option value="2">2nd</option>
+                          <option value="3">3rd</option>
+                          <option value="4">4th</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-4">
+                        <label class="form-label">Term</label>
+                        <select id="currTerm" class="form-select form-select-sm">
+                          <option value="1">1st</option>
+                          <option value="2">2nd</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mt-3" id="curriculumTableWrap"></div>
+                    <div class="mt-3 d-flex justify-content-end">
+                      <button id="setActiveCurriculum" class="btn btn-nstu btn-sm"><i class="fas fa-check me-1"></i>Set Active Selection</button>
+                    </div>
+                  </div>
+                </div>`;
+              const modal = new bootstrap.Modal(modalEl);
+              modal.show();
+              bindCurriculumSelector();
+            }
+
+            function bindCurriculumSelector() {
+              const deptEl = document.getElementById('currDept');
+              const yearEl = document.getElementById('currYear');
+              const termEl = document.getElementById('currTerm');
+              const render = () => renderCurriculumView(document.getElementById('curriculumTableWrap'), deptEl.value, yearEl.value, termEl.value);
+              deptEl?.addEventListener('change', render);
+              yearEl?.addEventListener('change', render);
+              termEl?.addEventListener('change', render);
+              document.getElementById('setActiveCurriculum')?.addEventListener('click', function() {
+                const sel = { dept: deptEl.value, year: yearEl.value, term: termEl.value };
+                try { localStorage.setItem('activeCurriculum', JSON.stringify(sel)); } catch(_) {}
+                if (typeof showToast === 'function') showToast('Active curriculum saved', 'success');
+              });
+              render();
+            }
+
+            function renderCurriculumView(container, dept, year, term) {
+              if (!container) return;
+              if (dept !== 'ICE') {
+                container.innerHTML = '<div class="alert alert-info mb-0">Only ICE curriculum is available right now.</div>';
+                return;
+              }
+              const yearData = iceCurriculum.years[year];
+              if (!yearData) { container.innerHTML = ''; return; }
+              const termData = yearData.terms[term];
+              if (!termData) { container.innerHTML = ''; return; }
+              const rows = termData.courses.map(c => `
+                <tr>
+                  <td class="course-code">${c.code}</td>
+                  <td>${c.title}</td>
+                  <td class="text-center">${c.theory || '-'}</td>
+                  <td class="text-center">${c.lab || '-'}</td>
+                  <td class="text-center">${c.credit.toFixed(2)}</td>
+                </tr>`).join('');
+              container.innerHTML = `
+                <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>${iceCurriculum.shortName} • ${yearData.name} — ${termData.name}</span>
+                    <span class="badge bg-light text-dark">${iceCurriculum.shortName}</span>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover m-0">
+                        <thead>
+                          <tr>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th class="text-center">Theory</th>
+                            <th class="text-center">Lab</th>
+                            <th class="text-center">Credit</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${rows}
+                          <tr class="table-light fw-semibold">
+                            <td colspan="2" class="text-end">Total</td>
+                            <td class="text-center">${termData.totals.theory}</td>
+                            <td class="text-center">${termData.totals.lab}</td>
+                            <td class="text-center">${termData.totals.credit.toFixed(2)}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    ${termData.notes ? `<div class="p-3 small text-muted">${termData.notes.map(n => `• ${n}`).join('<br>')}</div>` : ''}
+                  </div>
+                </div>`;
+            }
+
+            // Bind curriculum button
+            (function bindCurriculumButton(){
+                const btn = document.getElementById('openCurriculumBtn');
+                if (btn) btn.addEventListener('click', function(){ openCurriculumSelector(); });
+            })();
+            
+            // ==============================
+            // University Guide (Inline Modal)
+            // ==============================
+            const nstuGuide = {
+                departments: [
+                    { code: 'ICE', name: 'Information & Communication Engineering' },
+                    { code: 'CSE', name: 'Computer Science & Engineering' },
+                    { code: 'EEE', name: 'Electrical & Electronic Engineering' },
+                    { code: 'CE', name: 'Civil Engineering' },
+                    { code: 'ME', name: 'Mechanical Engineering' },
+                    { code: 'BBA', name: 'Business Administration' },
+                    { code: 'PHARM', name: 'Pharmacy' }
+                ],
+                institutes: [
+                    { code: 'IIT', name: 'Institute of Information Technology' },
+                    { code: 'ILS', name: 'Institute of Life Sciences' },
+                    { code: 'IICT', name: 'Institute of ICT' }
+                ]
+            };
+
+            function openUniGuide() {
+                const modalEl = document.getElementById('uniGuideModal');
+                const bodyEl = document.getElementById('uniGuideModalBody');
+                if (!modalEl || !bodyEl) return;
+                bodyEl.innerHTML = `
+                  <div class="dashboard-widget mb-0">
+                    <div class="widget-header nstu-green d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0"><i class="fas fa-university me-2"></i>University Guide</h5>
+                    </div>
+                    <div class="widget-body p-3">
+                      <div class="accordion" id="uniGuideAccordion">
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOverview">
+                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOverview" aria-expanded="false" aria-controls="collapseOverview">Overview</button>
+                        </h2>
+                        <div id="collapseOverview" class="accordion-collapse" aria-labelledby="headingOverview" data-bs-parent="#uniGuideAccordion">
+                          <div class="accordion-body">
+                            <ul class="mb-0">
+                              <li><strong>Full Name:</strong> Noakhali Science and Technology University (NSTU)</li>
+                              <li><strong>Bengali:</strong> নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</li>
+                              <li><strong>Type:</strong> Public university (Science & Technology focus)</li>
+                              <li><strong>Location:</strong> Sonapur, Noakhali, Bangladesh (~8 km from Maijdee)</li>
+                              <li><strong>Campus Size:</strong> ~101 acres</li>
+                              <li><strong>Language of Instruction:</strong> English (in many programs)</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingHistory\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseHistory\" aria-expanded=\"false\" aria-controls=\"collapseHistory\">History & Establishment</button>
+                        </h2>
+                        <div id=\"collapseHistory\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingHistory\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li><strong>Law passed:</strong> 15 July 2001 (NSTU Act)</li>
+                              <li><strong>Foundation stone:</strong> 11 October 2003 (by PM Khaleda Zia)</li>
+                              <li><strong>Construction inaugurated:</strong> 24 March 2005</li>
+                              <li><strong>Academic activities began:</strong> 22 June 2006</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingAdmin\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseAdmin\" aria-expanded=\"false\" aria-controls=\"collapseAdmin\">Administration & Governance</button>
+                        </h2>
+                        <div id=\"collapseAdmin\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingAdmin\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li><strong>Current Vice Chancellor:</strong> Prof. Dr. Mohammad Ismail</li>
+                              <li><strong>Governance:</strong> University Grants Commission (UGC) Bangladesh</li>
+                              <li><strong>Accreditation:</strong> Programs accredited by IEB (Institute of Engineers, Bangladesh)</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingFacInst\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseFacInst\" aria-expanded=\"false\" aria-controls=\"collapseFacInst\">Faculties & Institutes</button>
+                        </h2>
+                        <div id=\"collapseFacInst\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingFacInst\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <div class=\"row g-3\">
+                              <div class=\"col-md-6\">
+                                <h6>Faculties</h6>
+                                <ul class=\"mb-3\">
+                                  <li>Science</li>
+                                  <li>Engineering & Technology</li>
+                                  <li>Social Sciences & Humanities</li>
+                                  <li>Business Administration</li>
+                                  <li>Education Sciences</li>
+                                  <li>Law</li>
+                                </ul>
+                              </div>
+                              <div class=\"col-md-6\">
+                                <div class=\"d-flex justify-content-between align-items-center mb-2\">
+                                  <h6 class=\"mb-0\"><i class=\"fas fa-landmark me-2\"></i>Institutes</h6>
+                                  <input id=\"instSearch\" type=\"text\" class=\"form-control form-control-sm guide-search-input\" placeholder=\"Search institutes\"> 
+                                </div>
+                                <div id=\"instList\" class=\"list-group list-group-flush\"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingDeptProg\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseDeptProg\" aria-expanded=\"false\" aria-controls=\"collapseDeptProg\">Departments & Programs</button>
+                        </h2>
+                        <div id=\"collapseDeptProg\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingDeptProg\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <div class=\"row g-3\">
+                              <div class=\"col-md-6\">
+                                <div class=\"d-flex justify-content-between align-items-center mb-2\">
+                                  <h6 class=\"mb-0\"><i class=\"fas fa-building-columns me-2\"></i>Departments</h6>
+                                  <input id=\"deptSearch\" type=\"text\" class=\"form-control form-control-sm guide-search-input\" placeholder=\"Search departments\"> 
+                                </div>
+                                <div id=\"deptList\" class=\"list-group list-group-flush\"></div>
+                              </div>
+                              <div class=\"col-md-6\">
+                                <h6>Program Duration</h6>
+                                <ul class=\"mb-0\">
+                                  <li>Undergraduate (Honours): 4 years</li>
+                                  <li>Masters/Postgrad: Varies</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingCampus\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseCampus\" aria-expanded=\"false\" aria-controls=\"collapseCampus\">Campus & Facilities</button>
+                        </h2>
+                        <div id=\"collapseCampus\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingCampus\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li><strong>Buildings:</strong> Administrative building; 5-storey & 10-storey academic buildings; Library; Auditorium</li>
+                              <li><strong>Housing:</strong> Male & female residential halls</li>
+                              <li><strong>Other Facilities:</strong> Central library; Sports field; Medical center; Mosque; Staff dormitories</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingStudents\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseStudents\" aria-expanded=\"false\" aria-controls=\"collapseStudents\">Students & Staff</button>
+                        </h2>
+                        <div id=\"collapseStudents\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingStudents\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li><strong>Students:</strong> ~6,400+</li>
+                              <li><strong>Academic Staff:</strong> ~403</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingRecognition\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseRecognition\" aria-expanded=\"false\" aria-controls=\"collapseRecognition\">Recognition & Accreditation</button>
+                        </h2>
+                        <div id=\"collapseRecognition\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingRecognition\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li>Recognized by UGC Bangladesh</li>
+                              <li>Some programs accredited by Institute of Engineers, Bangladesh (IEB)</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class=\"accordion-item\">
+                        <h2 class=\"accordion-header\" id=\"headingVision\">
+                          <button class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#collapseVision\" aria-expanded=\"false\" aria-controls=\"collapseVision\">Vision & Mission</button>
+                        </h2>
+                        <div id=\"collapseVision\" class=\"accordion-collapse collapse\" aria-labelledby=\"headingVision\" data-bs-parent=\"#uniGuideAccordion\">
+                          <div class=\"accordion-body\">
+                            <ul class=\"mb-0\">
+                              <li><strong>Goal:</strong> Produce skilled manpower with modern scientific & technological knowledge</li>
+                              <li><strong>Focus on:</strong> Education • Research • Community Service</li>
+                              <li><strong>Aim:</strong> Contribute to national & global development</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>`;
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+                // Populate lists and bind search inside accordion sections
+                renderUniGuide();
+                bindUniGuideSearch();
+            }
+
+            function renderUniGuide(filterDept = '', filterInst = '') {
+                const deptList = document.getElementById('deptList');
+                const instList = document.getElementById('instList');
+                if (!deptList || !instList) return;
+                const fd = filterDept.trim().toLowerCase();
+                const fi = filterInst.trim().toLowerCase();
+                deptList.innerHTML = nstuGuide.departments
+                  .filter(d => d.name.toLowerCase().includes(fd) || d.code.toLowerCase().includes(fd))
+                  .map(d => `<a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><strong>${d.code}</strong> — ${d.name}</span>
+                      <span class="badge bg-nstu bg-opacity-10 text-nstu">${d.code}</span>
+                    </div>
+                  </a>`).join('') || '<div class="text-muted small">No matching departments</div>';
+
+                instList.innerHTML = nstuGuide.institutes
+                  .filter(i => i.name.toLowerCase().includes(fi) || i.code.toLowerCase().includes(fi))
+                  .map(i => `<a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><strong>${i.code}</strong> — ${i.name}</span>
+                      <span class="badge bg-nstu bg-opacity-10 text-nstu">${i.code}</span>
+                    </div>
+                  </a>`).join('') || '<div class="text-muted small">No matching institutes</div>';
+            }
+
+            function bindUniGuideSearch() {
+                const deptSearch = document.getElementById('deptSearch');
+                const instSearch = document.getElementById('instSearch');
+                if (deptSearch) deptSearch.addEventListener('input', function(){ renderUniGuide(this.value, document.getElementById('instSearch')?.value || ''); });
+                if (instSearch) instSearch.addEventListener('input', function(){ renderUniGuide(document.getElementById('deptSearch')?.value || '', this.value); });
+            }
+
+            function populateUniGuidePromptAndJson() {
+                const promptEl = document.getElementById('uniPromptText');
+                const jsonEl = document.getElementById('uniJsonText');
+                if (promptEl) {
+                    promptEl.value = `📌 Prompt for University Guide (NSTU)
+Task:
+Create a University Guide for Noakhali Science and Technology University (NSTU).
+The guide should have a main menu/sections, and when a user clicks on a section, a popup/smaller window (modal or sidebar) should appear with the details.
+Keep it organized, clean, and scannable.
+
+🎓 University Info (Structured)
+1. Overview
+Full Name: Noakhali Science and Technology University (NSTU)
+Bengali: নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়
+Type: Public university (Science & Technology focus)
+Location: Sonapur, Noakhali, Bangladesh (~8 km from Maijdee)
+Campus Size: ~101 acres
+Language of Instruction: English (in many programs)
+
+2. History & Establishment
+Law passed: 15 July 2001 (NSTU Act)
+Foundation stone: 11 October 2003 (by PM Khaleda Zia)
+Construction inaugurated: 24 March 2005
+Academic activities began: 22 June 2006
+
+3. Administration & Governance
+Current Vice Chancellor: Prof. Dr. Mohammad Ismail
+Governance: University Grants Commission (UGC) Bangladesh
+Programs accredited by IEB (Institute of Engineers, Bangladesh)
+
+4. Faculties & Institutes
+Faculties
+Science
+Engineering & Technology
+Social Sciences & Humanities
+Business Administration
+Education Sciences
+Law
+Institutes
+Institute of Information Technology (IIT)
+Institute of Information Sciences (IIS)
+
+5. Departments & Programs
+Engineering & Technology:
+CSTE (Computer Science & Telecommunication Engineering)
+ICE (Information & Communication Engineering)
+EEE (Electrical & Electronic Engineering)
+ACCE (Applied Chemistry & Chemical Engineering)
+Science:
+Fisheries & Marine Science
+Pharmacy
+Microbiology
+Environmental Science & Disaster Management
+Oceanography
+Applied Mathematics
+Statistics
+Others (Business, Social Science, Education, Law):
+Economics
+English
+Sociology
+Education
+Law
+Program Duration:
+Undergraduate (Honours): 4 years
+Masters/Postgrad: Varies
+
+6. Campus & Facilities
+Buildings:
+Administrative building
+Two main academic buildings (5-storey & 10-storey)
+Library
+Auditorium
+Housing: Male & female residential halls
+Other Facilities:
+Central library (books + e-resources)
+Sports field
+Medical center
+Mosque
+Staff dormitories
+
+7. Students & Staff
+Students: ~6,400+
+Academic Staff: ~403
+
+8. Recognition & Accreditation
+Recognized by UGC Bangladesh
+Some programs accredited by Institute of Engineers, Bangladesh (IEB)
+
+9. Vision & Mission
+Goal: Produce skilled manpower with modern scientific & technological knowledge
+Focus on: Education + Research + Community Service
+Aim: Contribute to national & global development
+
+✅ Use this structured data to generate a popup-based university guide.
+Each section (Overview, History, Faculties, Campus, etc.) should open in a smaller window/modal when selected.`;
+                }
+                if (jsonEl) {
+                    const jsonData = {
+                        university: {
+                            name: 'Noakhali Science and Technology University',
+                            short: 'NSTU',
+                            bengali: 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
+                            type: 'Public',
+                            location: {
+                                city: 'Noakhali',
+                                area: 'Sonapur',
+                                country: 'Bangladesh',
+                                distance_from_maijdee_km: 8
+                            },
+                            campus_size_acres: 101,
+                            language_of_instruction: 'English (many programs)'
+                        },
+                        history: {
+                            law_passed: '2001-07-15',
+                            foundation_stone: '2003-10-11',
+                            construction_inaugurated: '2005-03-24',
+                            academics_started: '2006-06-22'
+                        },
+                        governance: {
+                            vice_chancellor: 'Prof. Dr. Mohammad Ismail',
+                            regulator: 'UGC Bangladesh',
+                            accreditation: ['IEB (selected programs)']
+                        },
+                        faculties: ['Science','Engineering & Technology','Social Sciences & Humanities','Business Administration','Education Sciences','Law'],
+                        institutes: ['Institute of Information Technology (IIT)','Institute of Information Sciences (IIS)'],
+                        departments: {
+                            engineering_and_technology: ['CSTE','ICE','EEE','ACCE'],
+                            science: ['Fisheries & Marine Science','Pharmacy','Microbiology','Environmental Science & Disaster Management','Oceanography','Applied Mathematics','Statistics'],
+                            others: ['Economics','English','Sociology','Education','Law']
+                        },
+                        programs: {
+                            undergraduate_years: 4,
+                            masters: 'Varies'
+                        },
+                        facilities: {
+                            buildings: ['Administrative building','5-storey academic building','10-storey academic building','Library','Auditorium'],
+                            housing: ['Male residential halls','Female residential halls'],
+                            others: ['Central library','Sports field','Medical center','Mosque','Staff dormitories']
+                        },
+                        population: {
+                            students: 6400,
+                            academic_staff: 403
+                        },
+                        mission: {
+                            goal: 'Produce skilled manpower with modern scientific & technological knowledge',
+                            focus: ['Education','Research','Community Service'],
+                            aim: 'Contribute to national & global development'
+                        }
+                    };
+                    jsonEl.value = JSON.stringify(jsonData, null, 2);
+                }
+                const copyPromptBtn = document.getElementById('copyPromptBtn');
+                const copyJsonBtn = document.getElementById('copyJsonBtn');
+                copyPromptBtn?.addEventListener('click', function(){ copyTextFrom('uniPromptText'); });
+                copyJsonBtn?.addEventListener('click', function(){ copyTextFrom('uniJsonText'); });
+            }
+
+            function copyTextFrom(textareaId) {
+                const el = document.getElementById(textareaId);
+                if (!el) return;
+                el.select();
+                try {
+                    document.execCommand('copy');
+                    if (typeof showToast === 'function') showToast('Copied to clipboard', 'success');
+                } catch (_) {
+                    // Fallback for newer browsers
+                    navigator.clipboard?.writeText(el.value).then(function(){
+                        if (typeof showToast === 'function') showToast('Copied to clipboard', 'success');
+                    });
+                }
+            }
+
+            // Bind University Guide button
+            (function bindUniGuideBtn(){
+                const btn = document.getElementById('openUniGuideBtn');
+                if (btn) btn.addEventListener('click', function(){ openUniGuide(); });
+            })();
+            
+            // ==============================
+            // Clubs & Societies (Inline Modal)
+            // ==============================
+            const nstuClubs = [
+              { name: 'NSTU Photography Club', category: 'Creative', desc: 'For creative students, holds exhibitions, workshops, contests.' },
+              { name: 'BLWS Career Club', category: 'Career', desc: 'Career guidance, seminars, higher study prep, fairs.' },
+              { name: 'NSTU Business Club', category: 'Business', desc: 'Enhances business skills, case competitions, debates, workshops.' },
+              { name: 'Biofilm Club', category: 'Science', desc: 'Microbiology learning beyond classroom.' },
+              { name: 'MBDCNSTU (Blood Donation Club)', category: 'Social Welfare', desc: 'Voluntary blood donation, social welfare.' },
+              { name: 'ICE Programming Club', category: 'Programming', desc: 'Programming practice, coding contests, workshops.' },
+              { name: 'ICE Sports Club', category: 'Sports', desc: 'Sports and physical activities for ICE students, tournaments & recreation.' },
+              { name: 'Dhroopod (Music Club)', category: 'Music', desc: 'Promotes music, cultural events, performances.' },
+              { name: 'Chtrokit (Art Club)', category: 'Art', desc: 'Encourages art, painting, exhibitions, creative expression.' },
+              { name: 'Coastal Environment Network (CoEN)', category: 'Environment', desc: 'Environmental awareness, Olympiads, sustainable development.' },
+              { name: 'NSTUMUNA (Model UN Association)', category: 'Diplomacy', desc: 'Diplomacy, leadership, public speaking via MUN events.' },
+              { name: 'Debating Society', category: 'Other', desc: 'Formal debates, critical thinking, competitions.' },
+              { name: 'English Club', category: 'Other', desc: 'English communication, speaking, practice sessions.' },
+              { name: 'Blood Donors Society', category: 'Social Welfare', desc: 'Connects donors to recipients, donation drives.' },
+              { name: 'Filmz', category: 'Creative', desc: 'Film appreciation, screenings, basic filmmaking.' },
+            ];
+
+            function openClubsModal() {
+              const modalEl = document.getElementById('clubsModal');
+              const bodyEl = document.getElementById('clubsModalBody');
+              if (!modalEl || !bodyEl) return;
+
+              const categories = ['All','Creative','Career','Business','Science','Social Welfare','Programming','Sports','Music','Art','Environment','Diplomacy','Other'];
+
+              bodyEl.innerHTML = `
+                <div class="dashboard-widget mb-0">
+                  <div class="widget-header nstu-green d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Clubs & Societies</h5>
+                  </div>
+                  <div class="widget-body p-3">
+                    <div class="row g-2 align-items-end mb-3">
+                      <div class="col-md-6">
+                        <label class="form-label" for="clubSearch">Search clubs</label>
+                        <input id="clubSearch" type="text" class="form-control form-control-sm guide-search-input" placeholder="Type to search by name or description">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="clubCategory">Category</label>
+                        <select id="clubCategory" class="form-select form-select-sm">
+                          ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div id="clubsList" class="list-group list-group-flush"></div>
+                  </div>
+                </div>`;
+              
+              const modal = new bootstrap.Modal(modalEl);
+              modal.show();
+              
+              // Render places and bind controls
+              renderClubsList();
+              bindClubsControls();
+            }
+
+            function renderClubsList(search = '', category = 'All') {
+              const container = document.getElementById('clubsList');
+              if (!container) return;
+              
+              const filtered = nstuClubs.filter(c => {
+                const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase()) || 
+                                    c.desc.toLowerCase().includes(search.toLowerCase());
+                const matchesCategory = category === 'All' || c.category === category;
+                return matchesSearch && matchesCategory;
+              });
+              
+              if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-muted small p-2">No clubs match your search.</div>';
+                return;
+              }
+              
+              container.innerHTML = filtered.map(c => `
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <h6 class="mb-1">${c.name}</h6>
+                      <div class="small text-muted">${c.desc}</div>
+                    </div>
+                    <span class="badge bg-nstu bg-opacity-10 text-nstu">${c.category}</span>
+                  </div>
+                </div>`).join('');
+            }
+
+            function bindClubsControls() {
+              const searchEl = document.getElementById('clubSearch');
+              const catEl = document.getElementById('clubCategory');
+              
+              const onChange = () => renderClubsList(searchEl?.value || '', catEl?.value || 'All');
+              searchEl?.addEventListener('input', onChange);
+              catEl?.addEventListener('change', onChange);
+            }
+
+            // Bind Clubs button
+            (function bindClubsBtn(){
+              const btn = document.getElementById('openClubsBtn');
+              if (btn) btn.addEventListener('click', function(){ openClubsModal(); });
+            })();
+            
+            // ==============================
+            // Tourist Places Data & Modal
+            // ==============================
+            const noakhaliTouristPlaces = [
+              {
+                id: 1,
+                name: "Nofel Dream World Park",
+                category: "Amusement",
+                description: "An amusement park featuring various rides and recreational facilities, making it a popular spot for families and children.",
+                distanceFromNSTU: "8 km",
+                travelTime: "15-20 minutes by rickshaw/CNG",
+                cost: "Entry: BDT 200-500, Transport: BDT 50-100",
+                rating: 4.2,
+                source: "www.touristplaces.com.bd"
+              },
+              {
+                id: 2,
+                name: "Gandhi Ashram Trust",
+                category: "Historical",
+                description: "Established in 1946, this philanthropic organization works on rural development based on Gandhian philosophy.",
+                distanceFromNSTU: "12 km",
+                travelTime: "25-30 minutes by CNG/bus",
+                cost: "Free entry, Transport: BDT 80-150",
+                rating: 4.0,
+                source: "LGED"
+              },
+              {
+                id: 3,
+                name: "Bazra Shahi Mosque",
+                category: "Religious",
+                description: "A historical mosque known for its architectural significance and cultural heritage.",
+                distanceFromNSTU: "15 km",
+                travelTime: "30-35 minutes by bus",
+                cost: "Free entry, Transport: BDT 100-200",
+                rating: 4.3,
+                source: "Wikipedia"
+              },
+              {
+                id: 4,
+                name: "Musapur Closer",
+                category: "Natural",
+                description: "A serene location offering a peaceful environment, ideal for relaxation and nature walks.",
+                distanceFromNSTU: "20 km",
+                travelTime: "40-45 minutes by bus",
+                cost: "Free entry, Transport: BDT 150-250",
+                rating: 3.8,
+                source: "Trip.com"
+              },
+              {
+                id: 5,
+                name: "Birshrestho Ruhul Amin Memorial Museum",
+                category: "Museum",
+                description: "Dedicated to the memory of Birshrestho Ruhul Amin, a national hero, this museum showcases his life and contributions.",
+                distanceFromNSTU: "10 km",
+                travelTime: "20-25 minutes by CNG",
+                cost: "Entry: BDT 20-50, Transport: BDT 60-120",
+                rating: 4.5,
+                source: "LGED"
+              },
+              {
+                id: 6,
+                name: "Nijhum Dwip (Nijhum Island)",
+                category: "Natural",
+                description: "A tranquil island known for its natural beauty, wildlife, and as a haven for migratory birds.",
+                distanceFromNSTU: "45 km",
+                travelTime: "1.5-2 hours by bus + boat",
+                cost: "Boat: BDT 100-200, Transport: BDT 300-500",
+                rating: 4.7,
+                source: "www.touristplaces.com.bd"
+              },
+              {
+                id: 7,
+                name: "Rajgonj Mia Bari",
+                category: "Historical",
+                description: "A historical site reflecting the rich cultural heritage of the region.",
+                distanceFromNSTU: "18 km",
+                travelTime: "35-40 minutes by bus",
+                cost: "Free entry, Transport: BDT 120-200",
+                rating: 3.9,
+                source: "www.touristplaces.com.bd"
+              },
+              {
+                id: 8,
+                name: "Maijdee Park",
+                category: "Recreation",
+                description: "A public park offering green spaces for leisure activities and family outings.",
+                distanceFromNSTU: "5 km",
+                travelTime: "10-15 minutes by rickshaw",
+                cost: "Free entry, Transport: BDT 30-80",
+                rating: 4.1,
+                source: "Trip.com"
+              },
+              {
+                id: 9,
+                name: "Noakhali Jama Masjid",
+                category: "Religious",
+                description: "An iconic mosque known for its architectural beauty and historical significance.",
+                distanceFromNSTU: "7 km",
+                travelTime: "15-20 minutes by CNG",
+                cost: "Free entry, Transport: BDT 50-100",
+                rating: 4.4,
+                source: "www.touristplaces.com.bd"
+              },
+              {
+                id: 10,
+                name: "Char Jabbar Mangrove Forest",
+                category: "Natural",
+                description: "A mangrove forest area offering a unique ecosystem and opportunities for eco-tourism.",
+                distanceFromNSTU: "35 km",
+                travelTime: "1-1.5 hours by bus",
+                cost: "Entry: BDT 50-100, Transport: BDT 250-400",
+                rating: 4.6,
+                source: "www.touristplaces.com.bd"
+              }
+            ];
+
+            function openTouristPlacesModal() {
+              const modalEl = document.getElementById('touristPlacesModal');
+              const bodyEl = document.getElementById('touristPlacesModalBody');
+              if (!modalEl || !bodyEl) return;
+
+              const categories = [...new Set(noakhaliTouristPlaces.map(p => p.category))];
+              
+              bodyEl.innerHTML = `
+                <div class="dashboard-widget mb-0">
+                  <div class="widget-header nstu-green d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-map-marked-alt me-2"></i>🏛️ Top Tourist Attractions in Noakhali</h5>
+                  </div>
+                  <div class="widget-body p-3">
+                    <!-- Search and Filter -->
+                    <div class="row g-2 mb-3">
+                      <div class="col-md-6">
+                        <input type="text" id="touristSearch" class="form-control form-control-sm" placeholder="Search tourist places...">
+                      </div>
+                      <div class="col-md-6">
+                        <select id="touristCategory" class="form-select form-select-sm">
+                          <option value="All">All Categories</option>
+                          ${categories.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <!-- Tourist Places List -->
+                    <div id="touristPlacesList" class="row g-3"></div>
+                    
+                    <!-- Travel Information -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                      <h6><i class="fas fa-info-circle me-2"></i>💰 Travel Information</h6>
+                      <div class="row g-3">
+                        <div class="col-md-6">
+                          <small><strong>From Dhaka to Noakhali:</strong><br>
+                          📍 Distance: 151 km<br>
+                          ⏱️ Time: ~4 hours by road<br>
+                          💵 Cost: BDT 300-500 (bus)</small>
+                        </div>
+                        <div class="col-md-6">
+                          <small><strong>📅 Best Time to Visit:</strong><br>
+                          July, August, November<br>
+                          (Lower hotel prices)<br>
+                          🏨 Hotels: BDT 2,000-4,000/night</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>`;
+              
+              const modal = new bootstrap.Modal(modalEl);
+              modal.show();
+              
+              // Render places and bind controls
+              renderTouristPlaces();
+              bindTouristControls();
+            }
+
+            function renderTouristPlaces(search = '', category = 'All') {
+              const container = document.getElementById('touristPlacesList');
+              if (!container) return;
+              
+              const filtered = noakhaliTouristPlaces.filter(place => {
+                const matchesSearch = place.name.toLowerCase().includes(search.toLowerCase()) || 
+                                    place.description.toLowerCase().includes(search.toLowerCase());
+                const matchesCategory = category === 'All' || place.category === category;
+                return matchesSearch && matchesCategory;
+              });
+              
+              if (filtered.length === 0) {
+                container.innerHTML = '<div class="col-12"><div class="text-muted text-center p-3">No places match your search.</div></div>';
+                return;
+              }
+              
+              container.innerHTML = filtered.map(place => `
+                <div class="col-md-6">
+                  <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-3">
+                      <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title mb-1 text-nstu">${place.name}</h6>
+                        <span class="badge bg-nstu bg-opacity-10 text-nstu">${place.category}</span>
+                      </div>
+                      
+                      <p class="card-text small text-muted mb-2">${place.description}</p>
+                      
+                      <div class="row g-2 small">
+                        <div class="col-6">
+                          <i class="fas fa-map-marker-alt text-nstu me-1"></i>
+                          <strong>Distance:</strong><br>
+                          <span class="text-muted">${place.distanceFromNSTU}</span>
+                        </div>
+                        <div class="col-6">
+                          <i class="fas fa-clock text-nstu me-1"></i>
+                          <strong>Travel Time:</strong><br>
+                          <span class="text-muted">${place.travelTime}</span>
+                        </div>
+                        <div class="col-6">
+                          <i class="fas fa-money-bill-wave text-nstu me-1"></i>
+                          <strong>Cost:</strong><br>
+                          <span class="text-muted">${place.cost}</span>
+                        </div>
+                        <div class="col-6">
+                          <i class="fas fa-star text-warning me-1"></i>
+                          <strong>Rating:</strong><br>
+                          <span class="text-muted">${place.rating}/5.0 ⭐</span>
+                        </div>
+                      </div>
+                      
+                      <div class="mt-2 pt-2 border-top">
+                        <small class="text-muted">
+                          <i class="fas fa-external-link-alt me-1"></i>
+                          Source: ${place.source}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('');
+            }
+
+            function bindTouristControls() {
+              const searchEl = document.getElementById('touristSearch');
+              const categoryEl = document.getElementById('touristCategory');
+              
+              const updateResults = () => {
+                const search = searchEl?.value || '';
+                const category = categoryEl?.value || 'All';
+                renderTouristPlaces(search, category);
+              };
+              
+              searchEl?.addEventListener('input', updateResults);
+              categoryEl?.addEventListener('change', updateResults);
+            }
+
+            // Bind Tourist Places button
+            (function bindTouristPlacesBtn(){
+              const btn = document.getElementById('openTouristPlacesBtn');
+              if (btn) btn.addEventListener('click', function(){ openTouristPlacesModal(); });
+            })();
+            
+            // Quick Results functionality
+            const studentResults = [
+                { id: 1, studentId: "NFH2111001F", name: "Amrin Jahan Chowdhury", credits: 20.00, tgpa: 3.41 },
+                { id: 2, studentId: "BKH2111002F", name: "Yaqub Hossain", credits: 20.00, tgpa: 3.39 },
+                { id: 3, studentId: "ASH2111004M", name: "Emon Hosen Sohan", credits: 15.00, tgpa: 3.38 },
+                { id: 4, studentId: "JSH2111005F", name: "Tahamina Akter", credits: 20.00, tgpa: 3.52 },
+                { id: 5, studentId: "MUH2111007M", name: "Yousuf Hossain Bhuiyan", credits: 20.00, tgpa: 3.24 },
+                { id: 6, studentId: "BKH2111009F", name: "Nabila Tabassum", credits: 20.00, tgpa: 3.45 },
+                { id: 7, studentId: "MUH2111010M", name: "Arifur Rahman", credits: 20.00, tgpa: 3.04 },
+                { id: 8, studentId: "BKH2111011F", name: "Naserathul Iffath", credits: 17.00, tgpa: 2.55 },
+                { id: 9, studentId: "JSH2111013M", name: "Yasnim Sultana Lima", credits: 20.00, tgpa: 3.55 },
+                { id: 10, studentId: "BKH2111014M", name: "Deeptajeet Roy", credits: 20.00, tgpa: 3.11 },
+                { id: 11, studentId: "JSH2111015F", name: "Maimoona Hosque Jerin", credits: 14.00, tgpa: 2.73 },
+                { id: 12, studentId: "MUH2111017M", name: "Abdullah Al Muaz", credits: 17.00, tgpa: 2.79 },
+                { id: 13, studentId: "NFH2111018F", name: "Tahera Sultana", credits: 20.00, tgpa: 3.12 },
+                { id: 14, studentId: "MUH2111019M", name: "Muniruddin Mahir", credits: 17.00, tgpa: 3.37 },
+                { id: 15, studentId: "NFH2111020F", name: "Subarna Acharjee", credits: 20.00, tgpa: 3.79 },
+                { id: 16, studentId: "ASH2111021M", name: "Mustafa Nur Siddiqui", credits: 17.00, tgpa: 2.65 },
+                { id: 17, studentId: "BKH2111025F", name: "Ishrat Jahan", credits: 20.00, tgpa: 3.31 },
+                { id: 18, studentId: "MUH2111026M", name: "Abrar Mahmud Muttaki", credits: 20.00, tgpa: 3.40 },
+                { id: 19, studentId: "ASH2111028M", name: "Md. Iftekhar Hossain Mridul", credits: 17.00, tgpa: 2.68 },
+                { id: 20, studentId: "MUH2111027M", name: "Omar Rashid", credits: 20.00, tgpa: 3.15 },
+                { id: 21, studentId: "MUH2111028M", name: "Md.Imtiaz Uddin Tanbir", credits: 20.00, tgpa: 2.85 },
+                { id: 22, studentId: "NFH2111029F", name: "Nabiha Binte Afsar", credits: 20.00, tgpa: 3.41 },
+                { id: 23, studentId: "BKH2111030F", name: "Umme Jannatun Nesa", credits: 20.00, tgpa: 3.33 },
+                { id: 24, studentId: "MUH2111031M", name: "Joy Kumar Sharma", credits: 20.00, tgpa: 2.89 },
+                { id: 25, studentId: "JSH2111032F", name: "Maimoona Hosque Jerin", credits: 20.00, tgpa: 3.49 },
+                { id: 26, studentId: "ASH2111033M", name: "Shahadat Hossain", credits: 20.00, tgpa: 3.58 },
+                { id: 27, studentId: "NFH2111034F", name: "Tasfia Tasnim Sadia", credits: 20.00, tgpa: 3.21 },
+                { id: 28, studentId: "NFH2111035F", name: "Atika Parvin", credits: 20.00, tgpa: 2.96 },
+                { id: 29, studentId: "MUH2111036M", name: "Rayhan Ahmad", credits: 20.00, tgpa: 3.00 },
+                { id: 30, studentId: "BKH2111038F", name: "Romman Mushfiq Purni", credits: 20.00, tgpa: 3.58 },
+                { id: 31, studentId: "BKH2111039F", name: "Habiba Akter", credits: 20.00, tgpa: 3.11 },
+                { id: 32, studentId: "ASH2111040M", name: "Taftimul Islam", credits: 20.00, tgpa: 3.50 },
+                { id: 33, studentId: "ASH2111041M", name: "Sayed Ahned Shovon", credits: 17.00, tgpa: 2.49 },
+                { id: 34, studentId: "MUH2111042M", name: "MD Rimon Miah", credits: 17.00, tgpa: 3.13 },
+                { id: 35, studentId: "BKH2111043F", name: "Mayedah Wasima Authoy", credits: 20.00, tgpa: 3.45 },
+                { id: 36, studentId: "ASH2111044M", name: "Md. Ashraful Islam", credits: 20.00, tgpa: 3.39 },
+                { id: 37, studentId: "NFH2111045F", name: "Afrin Akter", credits: 20.00, tgpa: 3.38 },
+                { id: 38, studentId: "NFH2111048F", name: "Halima Akter", credits: 20.00, tgpa: 2.80 },
+                { id: 39, studentId: "MUH2111049M", name: "Abdullah-Al Mamun", credits: 20.00, tgpa: 3.04 },
+                { id: 40, studentId: "NFH2111050F", name: "Sima Rani Debi", credits: 20.00, tgpa: 2.90 },
+                { id: 41, studentId: "ASH2111009M", name: "Tanvir Rahman", credits: 20.00, tgpa: 2.73 },
+                { id: 42, studentId: "MUH2011040M", name: "S.M. Abtahiul Alam", credits: 20.00, tgpa: 3.73 },
+                { id: 43, studentId: "ASH1911017M", name: "Abdul Based", credits: 20.00, tgpa: 2.81 }
+            ];
+
+            // Function to load and display results
+            function loadResults() {
+                const modalBody = document.getElementById('resultModalBody');
+                
+                // Calculate statistics
+                const totalStudents = studentResults.length;
+                const avgTgpa = (studentResults.reduce((sum, student) => sum + student.tgpa, 0) / totalStudents).toFixed(2);
+                const highestTgpa = Math.max(...studentResults.map(student => student.tgpa));
+                const passRate = ((studentResults.filter(student => student.tgpa >= 2.0).length / totalStudents) * 100).toFixed(1);
+
+                modalBody.innerHTML = `
+                    <div class="mb-3">
+                        <div class="alert alert-info">
+                            <h6 class="mb-2"><i class="fas fa-graduation-cap me-2"></i>3rd Year 2nd Term Examination Results</h6>
+                            <p class="mb-1"><strong>Session:</strong> 2020-2021</p>
+                            <p class="mb-0"><strong>Total Students:</strong> ${totalStudents}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="resultSearch" placeholder="Search by name or student ID...">
+                    </div>
+                    
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-striped table-hover table-sm">
+                            <thead class="table-dark sticky-top">
+                                <tr>
+                                    <th style="width: 50px;">#</th>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Credits</th>
+                                    <th>TGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultTableBody">
+                                <!-- Results will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-3 row text-center">
+                        <div class="col-md-3">
+                            <div class="p-2 bg-light rounded">
+                                <strong class="d-block">${totalStudents}</strong>
+                                <small class="text-muted">Total Students</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-2 bg-light rounded">
+                                <strong class="d-block">${avgTgpa}</strong>
+                                <small class="text-muted">Avg TGPA</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-2 bg-light rounded">
+                                <strong class="d-block">${highestTgpa}</strong>
+                                <small class="text-muted">Highest TGPA</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-2 bg-light rounded">
+                                <strong class="d-block">${passRate}%</strong>
+                                <small class="text-muted">Pass Rate</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Populate table
+                const tbody = document.getElementById('resultTableBody');
+                tbody.innerHTML = '';
+                
+                studentResults.forEach(student => {
+                    let tgpaClass = '';
+                    let tgpaStyle = '';
+                    
+                    if (student.tgpa >= 3.5) {
+                        tgpaClass = 'text-success fw-bold';
+                        tgpaStyle = 'background-color: rgba(25, 135, 84, 0.1);';
+                    } else if (student.tgpa >= 3.0) {
+                        tgpaClass = 'text-warning fw-bold';
+                        tgpaStyle = 'background-color: rgba(255, 193, 7, 0.1);';
+                    } else {
+                        tgpaClass = 'text-danger fw-bold';
+                        tgpaStyle = 'background-color: rgba(220, 53, 69, 0.1);';
+                    }
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${student.id}</td>
+                        <td><code class="small">${student.studentId}</code></td>
+                        <td>${student.name}</td>
+                        <td>${student.credits}</td>
+                        <td><strong>${student.tgpa}</strong></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Add search functionality
+                document.getElementById('resultSearch').addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const rows = tbody.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(searchTerm) ? '' : 'none';
+                    });
+                });
+            }
+
+            // Quick Results button event listener
+            document.getElementById('quickResultBtn').addEventListener('click', function() {
+                console.log('Quick Results button clicked!');
+                const modal = new bootstrap.Modal(document.getElementById('resultModal'));
+                modal.show();
+                loadResults();
+            });
+        });
+        
+    </script>
+</body>
+</html>

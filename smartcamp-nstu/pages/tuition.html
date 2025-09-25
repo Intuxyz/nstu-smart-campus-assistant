@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuition Manager - NSTU Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        .tutor-card { border-left: 4px solid var(--nstu-primary); }
+        .rate-badge { background-color: #e9f5ef; color: var(--nstu-primary); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-user-graduate text-nstu me-2"></i>Tuition Manager</h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-nstu" data-bs-toggle="modal" data-bs-target="#requestTutorModal">
+                    <i class="fas fa-clipboard-list me-1"></i> Request Tutor
+                </button>
+                <button class="btn btn-nstu" data-bs-toggle="modal" data-bs-target="#addTutorModal">
+                    <i class="fas fa-user-plus me-1"></i> Add Tutor
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-filter me-2"></i>Filters</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Department</label>
+                        <select class="form-select" id="filterDept">
+                            <option value="all" selected>All</option>
+                            <option value="cste">CSTE</option>
+                            <option value="cse">CSE</option>
+                            <option value="eee">EEE</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Course</label>
+                        <input type="text" class="form-control" id="filterCourse" placeholder="e.g., CSE 1101">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Hourly Rate (max)</label>
+                        <input type="number" class="form-control" id="filterRate" placeholder="e.g., 500">
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button class="btn btn-outline-nstu me-2" id="resetFilters">Reset</button>
+                    <button class="btn btn-nstu" id="applyFilters">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="tutorList">
+            <!-- Sample tutor cards -->
+        </div>
+    </div>
+
+    <!-- Add Tutor Modal -->
+    <div class="modal fade" id="addTutorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Add Tutor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTutorForm">
+                        <input type="hidden" id="tutorId">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" id="tutorName" required minlength="3" maxlength="80">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" id="tutorDept" required>
+                                <option value="">Select</option>
+                                <option value="cse">CSE</option>
+                                <option value="eee">EEE</option>
+                                <option value="cste">CSTE</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Courses (comma separated)</label>
+                            <input type="text" class="form-control" id="tutorCourses" required placeholder="CSE 1101, CSE 1103">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Hourly Rate (৳)</label>
+                            <input type="number" class="form-control" id="tutorRate" required min="1" step="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact</label>
+                            <input type="text" class="form-control" id="tutorContact" required placeholder="Phone or Email"
+                                   pattern="^(\\+?\d[\d\s-]{6,}|[^\s@]+@[^\s@]+\.[^\s@]+)$"
+                                   title="Enter a valid phone number or email address">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="saveTutorBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Tutor Modal -->
+    <div class="modal fade" id="requestTutorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-clipboard-list me-2"></i>Request a Tutor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="requestTutorForm">
+                        <div class="mb-3">
+                            <label class="form-label">Course</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Time</label>
+                            <input type="text" class="form-control" placeholder="e.g., Evenings, Fri-Sat">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact (Phone/Email)</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="submitRequest">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University 2025 - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/shared.js"></script>
+    <script>
+        const TUTOR_STORAGE = 'nstu_tuition_tutors';
+        const sampleTutors = [
+            { id: 1, name: 'Rahim Uddin', dept: 'cse', courses: ['CSE 1101', 'CSE 1103'], rate: 400, contact: '01812-000001' },
+            { id: 2, name: 'Karim Hassan', dept: 'eee', courses: ['PHY 1101', 'EEE Basics'], rate: 350, contact: '01812-000002' },
+            { id: 3, name: 'Ayesha Sultana', dept: 'cste', courses: ['MATH 1107', 'ENG 1101'], rate: 300, contact: 'ayesha@nstu.edu.bd' }
+        ];
+
+        function loadTutors() {
+            try { return JSON.parse(localStorage.getItem(TUTOR_STORAGE)) || []; } catch { return []; }
+        }
+        function saveTutors(list) { localStorage.setItem(TUTOR_STORAGE, JSON.stringify(list)); }
+        function ensureTutorSeed() { if (loadTutors().length === 0) saveTutors(sampleTutors); }
+
+        function renderTutors(list) {
+            const container = document.getElementById('tutorList');
+            container.innerHTML = '';
+            if (!list.length) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-4">No tutors match your filters.</div>';
+                return;
+            }
+            list.forEach(t => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card tutor-card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">${t.name}</h5>
+                                    <small class="text-muted text-uppercase">${t.dept}</small>
+                                </div>
+                                <span class="badge rate-badge">৳ ${t.rate}/hr</span>
+                            </div>
+                            <p class="mt-2 mb-1"><strong>Courses:</strong> ${t.courses.join(', ')}</p>
+                            <p class="mb-0"><i class="fas fa-phone me-2"></i>${t.contact}</p>
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button class="btn btn-sm btn-outline-nstu" onclick="editTutor(${t.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-nstu" onclick="deleteTutor(${t.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                container.appendChild(col);
+            });
+        }
+
+        function getFilteredTutors(list) {
+            const dept = document.getElementById('filterDept').value;
+            const course = document.getElementById('filterCourse').value.trim().toLowerCase();
+            const rateMax = parseInt(document.getElementById('filterRate').value || '999999', 10);
+            return list.filter(t => {
+                const deptOk = dept === 'all' || t.dept === dept;
+                const courseOk = !course || t.courses.some(c => c.toLowerCase().includes(course));
+                const rateOk = t.rate <= rateMax;
+                return deptOk && courseOk && rateOk;
+            });
+        }
+        function applyFilters() { renderTutors(getFilteredTutors(loadTutors())); }
+
+        function editTutor(id) {
+            const all = loadTutors();
+            const t = all.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('tutorId').value = t.id;
+            document.getElementById('tutorName').value = t.name;
+            document.getElementById('tutorDept').value = t.dept;
+            document.getElementById('tutorCourses').value = t.courses.join(', ');
+            document.getElementById('tutorRate').value = t.rate;
+            document.getElementById('tutorContact').value = t.contact;
+            const modal = new bootstrap.Modal(document.getElementById('addTutorModal'));
+            modal.show();
+        }
+        function deleteTutor(id) {
+            if (!confirm('Delete this tutor?')) return;
+            const all = loadTutors().filter(x => x.id !== id);
+            saveTutors(all);
+            applyFilters();
+            showToast('Tutor deleted.', 'success');
+        }
+        window.editTutor = editTutor;
+        window.deleteTutor = deleteTutor;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            ensureTutorSeed();
+            applyFilters();
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', function() {
+                document.getElementById('filterDept').value = 'all';
+                document.getElementById('filterCourse').value = '';
+                document.getElementById('filterRate').value = '';
+                applyFilters();
+            });
+            document.getElementById('submitRequest').addEventListener('click', function(){
+                const form = document.getElementById('requestTutorForm');
+                if (form.checkValidity()) {
+                    alert('Your tutor request has been submitted (demo).');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('requestTutorModal'));
+                    modal.hide();
+                    form.reset();
+                } else {
+                    form.reportValidity();
+                }
+            });
+            document.getElementById('saveTutorBtn').addEventListener('click', function(){
+                const form = document.getElementById('addTutorForm');
+                if (!form.checkValidity()) { form.reportValidity(); showToast('Please fill all fields correctly.', 'danger'); return; }
+                const all = loadTutors();
+                const data = {
+                    id: Date.now(),
+                    name: document.getElementById('tutorName').value.trim(),
+                    dept: document.getElementById('tutorDept').value,
+                    courses: document.getElementById('tutorCourses').value.split(',').map(s => s.trim()).filter(Boolean),
+                    rate: parseInt(document.getElementById('tutorRate').value, 10) || 0,
+                    contact: document.getElementById('tutorContact').value.trim()
+                };
+                const editId = document.getElementById('tutorId').value;
+                if (editId) {
+                    data.id = parseInt(editId, 10);
+                    const idx = all.findIndex(x => x.id === data.id);
+                    if (idx !== -1) all[idx] = data;
+                    showToast('Tutor updated.', 'success');
+                } else {
+                    all.unshift(data);
+                    showToast('Tutor created.', 'success');
+                }
+                saveTutors(all);
+                applyFilters();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addTutorModal'));
+                modal.hide();
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

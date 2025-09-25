@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy & Sell - NSTU Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        .listing-card { border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .price-tag { font-weight: 700; color: var(--nstu-primary); }
+        .category-pill { background: #eef6f2; color: var(--nstu-primary); font-weight: 600; }
+    </style>
+</head>
+<body class="with-fixed-header">
+    <div id="header-container"></div>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-store text-nstu me-2"></i>Buy & Sell</h2>
+            <button class="btn btn-nstu" data-bs-toggle="modal" data-bs-target="#postListingModal">
+                <i class="fas fa-plus me-1"></i> Post Listing
+            </button>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-filter me-2"></i>Filters</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="filterCategory">
+                            <option value="all">All</option>
+                            <option>Books</option>
+                            <option>Electronics</option>
+                            <option>Accessories</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Max Price</label>
+                        <input type="number" class="form-control" id="filterPrice" placeholder="e.g., 2000">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Search</label>
+                        <input type="text" class="form-control" id="filterSearch" placeholder="Enter keyword">
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button class="btn btn-outline-nstu me-2" id="resetFilters">Reset</button>
+                    <button class="btn btn-nstu" id="applyFilters">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="listingGrid"></div>
+    </div>
+
+    <!-- Post Listing Modal -->
+    <div class="modal fade" id="postListingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-pen-to-square me-2"></i>Post a Listing</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="postListingForm">
+                        <input type="hidden" id="listingId">
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" required minlength="3" maxlength="100" placeholder="e.g., Data Structures Book">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Books</option>
+                                <option>Electronics</option>
+                                <option>Accessories</option>
+                                <option>Others</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price (৳)</label>
+                            <input type="number" class="form-control" required min="1" step="1" placeholder="e.g., 500">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Condition</label>
+                            <select class="form-select" required>
+                                <option>New</option>
+                                <option>Like New</option>
+                                <option>Used</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact</label>
+                            <input type="text" id="contactInput" class="form-control" required
+                                   placeholder="Phone or Email"
+                                   pattern="^(\\+?\d[\d\s-]{6,}|[^\s@]+@[^\s@]+\.[^\s@]+)$"
+                                   title="Enter a valid phone number or email address">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" maxlength="500" placeholder="Brief details about the item (max 500 chars)"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="submitListing">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University 2025 - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/shared.js"></script>
+    <script>
+        // Load shared header with Back to Dashboard
+        document.addEventListener('DOMContentLoaded', function(){
+            $('#header-container').load('../components/header.html');
+        });
+        const STORAGE_KEY = 'nstu_buy_sell_listings';
+        const seedListings = [
+            { id: 1, title: 'Data Structures Book', category: 'Books', price: 500, condition: 'Used', contact: '01819-123456', description: '', createdAt: Date.now() - 86400000 },
+            { id: 2, title: 'Used Laptop', category: 'Electronics', price: 25000, condition: 'Used', contact: 'laptop@nstu.edu.bd', description: '', createdAt: Date.now() - 43200000 },
+            { id: 3, title: 'Headphones', category: 'Accessories', price: 1200, condition: 'Like New', contact: '01777-000000', description: '', createdAt: Date.now() - 21600000 }
+        ];
+
+        function loadListings() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            try { return JSON.parse(raw) || []; } catch { return []; }
+        }
+
+        function saveListings(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function ensureSeedData() {
+            const existing = loadListings();
+            if (!existing || existing.length === 0) {
+                saveListings(seedListings);
+            }
+        }
+
+        function renderListings(list) {
+            const container = document.getElementById('listingGrid');
+            container.innerHTML = '';
+            if (!list.length) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-4">No listings match your filters.</div>';
+                return;
+            }
+            list.forEach(item => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card listing-card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="card-title mb-1">${item.title}</h5>
+                                <span class="badge category-pill">${item.category}</span>
+                            </div>
+                            <p class="price-tag my-2">৳ ${item.price}</p>
+                            <p class="mb-1"><strong>Condition:</strong> ${item.condition}</p>
+                            <p class="mb-0"><i class="fas fa-phone me-2"></i>${item.contact}</p>
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button class="btn btn-sm btn-outline-nstu" onclick="editListing(${item.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-nstu" onclick="deleteListing(${item.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                container.appendChild(col);
+            });
+        }
+
+        function getFiltered(list) {
+            const category = document.getElementById('filterCategory').value;
+            const maxPrice = parseInt(document.getElementById('filterPrice').value || '999999', 10);
+            const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+            return list.filter(i => {
+                const cOk = category === 'all' || i.category === category;
+                const pOk = i.price <= maxPrice;
+                const qOk = !q || i.title.toLowerCase().includes(q);
+                return cOk && pOk && qOk;
+            });
+        }
+
+        function applyFilters() {
+            const all = loadListings();
+            renderListings(getFiltered(all));
+        }
+
+        function openModalForCreate() {
+            document.getElementById('listingId').value = '';
+            document.querySelector('#postListingForm input[required][type="text"]').value = '';
+            document.querySelector('#postListingForm select[required]').value = '';
+            document.querySelector('#postListingForm input[required][type="number"]').value = '';
+            document.querySelector('#postListingForm select[required]:nth-of-type(2)').value = 'New';
+            document.getElementById('contactInput').value = '';
+            document.querySelector('#postListingForm textarea').value = '';
+            const modal = new bootstrap.Modal(document.getElementById('postListingModal'));
+            modal.show();
+        }
+
+        function editListing(id) {
+            const all = loadListings();
+            const item = all.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('listingId').value = item.id;
+            const inputs = document.querySelectorAll('#postListingForm .form-control, #postListingForm .form-select, #postListingForm textarea');
+            inputs[0].value = item.title; // title
+            inputs[1].value = item.category; // category select
+            inputs[2].value = item.price; // price
+            inputs[3].value = item.condition; // condition select
+            inputs[4].value = item.contact; // contact
+            inputs[5].value = item.description || ''; // description
+            const modal = new bootstrap.Modal(document.getElementById('postListingModal'));
+            modal.show();
+        }
+
+        function deleteListing(id) {
+            if (!confirm('Delete this listing?')) return;
+            const all = loadListings().filter(x => x.id !== id);
+            saveListings(all);
+            renderListings(getFiltered(all));
+            showToast('Listing deleted.', 'success');
+        }
+
+        window.editListing = editListing;
+        window.deleteListing = deleteListing;
+
+        document.addEventListener('DOMContentLoaded', function(){
+            ensureSeedData();
+            applyFilters();
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', function(){
+                document.getElementById('filterCategory').value = 'all';
+                document.getElementById('filterPrice').value = '';
+                document.getElementById('filterSearch').value = '';
+                applyFilters();
+            });
+            document.querySelector('[data-bs-target="#postListingModal"]').addEventListener('click', openModalForCreate);
+
+            document.getElementById('submitListing').addEventListener('click', function(){
+                const form = document.getElementById('postListingForm');
+                if (form.checkValidity()) {
+                    const all = loadListings();
+                    const inputs = document.querySelectorAll('#postListingForm .form-control, #postListingForm .form-select, #postListingForm textarea');
+                    const data = {
+                        id: Date.now(),
+                        title: inputs[0].value.trim(),
+                        category: inputs[1].value,
+                        price: parseInt(inputs[2].value, 10) || 0,
+                        condition: inputs[3].value,
+                        contact: inputs[4].value.trim(),
+                        description: inputs[5].value.trim(),
+                        createdAt: Date.now()
+                    };
+                    const editId = document.getElementById('listingId').value;
+                    if (editId) {
+                        data.id = parseInt(editId, 10);
+                        const idx = all.findIndex(x => x.id === data.id);
+                        if (idx !== -1) all[idx] = data;
+                        showToast('Listing updated.', 'success');
+                    } else {
+                        all.unshift(data);
+                        showToast('Listing created.', 'success');
+                    }
+                    saveListings(all);
+                    applyFilters();
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('postListingModal'));
+                    modal.hide();
+                    form.reset();
+                } else {
+                    form.reportValidity();
+                    showToast('Please fill in all required fields correctly.', 'danger');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

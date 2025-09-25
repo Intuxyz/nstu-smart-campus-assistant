@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - NSTU Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        .mess-card { border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .location-pill { background: #eef6f2; color: var(--nstu-primary); font-weight: 600; }
+        .rating { color: #f5a623; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-utensils text-nstu me-2"></i>Mess Finder</h2>
+            <button class="btn btn-nstu" data-bs-toggle="modal" data-bs-target="#addMessModal">
+                <i class="fas fa-plus me-1"></i> Add Mess
+            </button>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-filter me-2"></i>Filters</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Location</label>
+                        <select class="form-select" id="filterLocation">
+                            <option value="all">All</option>
+                            <option>Sonapur</option>
+                            <option>Maijdee</option>
+                            <option>Campus Area</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Max Monthly Cost (৳)</label>
+                        <input type="number" class="form-control" id="filterCost" placeholder="e.g., 4000">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Meal Type</label>
+                        <select class="form-select" id="filterMeal">
+                            <option value="all">All</option>
+                            <option>Veg</option>
+                            <option>Non-Veg</option>
+                            <option>Both</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button class="btn btn-outline-nstu me-2" id="resetFilters">Reset</button>
+                    <button class="btn btn-nstu" id="applyFilters">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="messList"></div>
+    </div>
+
+    <!-- Add Mess Modal -->
+    <div class="modal fade" id="addMessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-utensils me-2"></i>Add Mess</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMessForm">
+                        <input type="hidden" id="messId">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" id="messName" required minlength="3" maxlength="80">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <select class="form-select" id="messLocation" required>
+                                <option value="">Select</option>
+                                <option>Sonapur</option>
+                                <option>Maijdee</option>
+                                <option>Campus Area</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Monthly Cost (৳)</label>
+                            <input type="number" class="form-control" id="messCost" required min="1" step="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Meal Type</label>
+                            <select class="form-select" id="messMeal" required>
+                                <option>Veg</option>
+                                <option>Non-Veg</option>
+                                <option>Both</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <input type="number" class="form-control" id="messRating" min="0" max="5" step="0.1" value="4.0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact</label>
+                            <input type="text" class="form-control" id="messContact" required placeholder="Phone or Email"
+                                   pattern="^(\\+?\d[\d\s-]{6,}|[^\s@]+@[^\s@]+\.[^\s@]+)$"
+                                   title="Enter a valid phone number or email address">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-nstu" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-nstu" id="saveMessBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Noakhali Science & Technology University 2025 - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/shared.js"></script>
+    <script>
+        const MESS_STORAGE = 'nstu_mess_list';
+        const sampleMess = [
+            { id: 1, name: 'Green Leaf Mess', location: 'Sonapur', cost: 3500, meal: 'Both', rating: 4.3, contact: '01812-222333' },
+            { id: 2, name: 'Campus Corner', location: 'Campus Area', cost: 4200, meal: 'Non-Veg', rating: 4.6, contact: '01812-333444' },
+            { id: 3, name: 'Vegetarian Delight', location: 'Maijdee', cost: 3000, meal: 'Veg', rating: 4.1, contact: 'veg@nstu.edu.bd' }
+        ];
+
+        function loadMess() { try { return JSON.parse(localStorage.getItem(MESS_STORAGE)) || []; } catch { return []; } }
+        function saveMess(list) { localStorage.setItem(MESS_STORAGE, JSON.stringify(list)); }
+        function ensureMessSeed() { if (loadMess().length === 0) saveMess(sampleMess); }
+
+        function stars(r) {
+            const full = Math.floor(r);
+            const half = r - full >= 0.5 ? 1 : 0;
+            return '★'.repeat(full) + (half ? '½' : '');
+        }
+
+        function renderMess(list) {
+            const container = document.getElementById('messList');
+            container.innerHTML = '';
+            if (!list.length) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-4">No mess matches your filters.</div>';
+                return;
+            }
+            list.forEach(m => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card mess-card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="card-title mb-1">${m.name}</h5>
+                                <span class="badge location-pill">${m.location}</span>
+                            </div>
+                            <p class="mb-1"><strong>Monthly Cost:</strong> ৳ ${m.cost}</p>
+                            <p class="mb-1"><strong>Meal Type:</strong> ${m.meal}</p>
+                            <p class="mb-2 rating"><strong>Rating:</strong> ${m.rating} ⭐</p>
+                            <p class="mb-0"><i class="fas fa-phone me-2"></i>${m.contact}</p>
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button class="btn btn-sm btn-outline-nstu" onclick="editMess(${m.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-nstu" onclick="deleteMess(${m.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                container.appendChild(col);
+            });
+        }
+
+        function getFilteredMess(list) {
+            const location = document.getElementById('filterLocation').value;
+            const cost = parseInt(document.getElementById('filterCost').value || '999999', 10);
+            const meal = document.getElementById('filterMeal').value;
+            return list.filter(m => {
+                const lOk = location === 'all' || m.location === location;
+                const cOk = m.cost <= cost;
+                const mOk = meal === 'all' || m.meal === meal;
+                return lOk && cOk && mOk;
+            });
+        }
+        function applyFilters() { renderMess(getFilteredMess(loadMess())); }
+
+        function editMess(id) {
+            const all = loadMess();
+            const m = all.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('messId').value = m.id;
+            document.getElementById('messName').value = m.name;
+            document.getElementById('messLocation').value = m.location;
+            document.getElementById('messCost').value = m.cost;
+            document.getElementById('messMeal').value = m.meal;
+            document.getElementById('messRating').value = m.rating;
+            document.getElementById('messContact').value = m.contact;
+            const modal = new bootstrap.Modal(document.getElementById('addMessModal'));
+            modal.show();
+        }
+        function deleteMess(id) {
+            if (!confirm('Delete this mess?')) return;
+            const all = loadMess().filter(x => x.id !== id);
+            saveMess(all);
+            applyFilters();
+            showToast('Mess deleted.', 'success');
+        }
+        window.editMess = editMess;
+        window.deleteMess = deleteMess;
+
+        document.addEventListener('DOMContentLoaded', function(){
+            ensureMessSeed();
+            applyFilters();
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', function(){
+                document.getElementById('filterLocation').value = 'all';
+                document.getElementById('filterCost').value = '';
+                document.getElementById('filterMeal').value = 'all';
+                applyFilters();
+            });
+            document.getElementById('saveMessBtn').addEventListener('click', function(){
+                const form = document.getElementById('addMessForm');
+                if (!form.checkValidity()) { form.reportValidity(); showToast('Please fill all fields correctly.', 'danger'); return; }
+                const all = loadMess();
+                const data = {
+                    id: Date.now(),
+                    name: document.getElementById('messName').value.trim(),
+                    location: document.getElementById('messLocation').value,
+                    cost: parseInt(document.getElementById('messCost').value, 10) || 0,
+                    meal: document.getElementById('messMeal').value,
+                    rating: parseFloat(document.getElementById('messRating').value || '0') || 0,
+                    contact: document.getElementById('messContact').value.trim()
+                };
+                const editId = document.getElementById('messId').value;
+                if (editId) {
+                    data.id = parseInt(editId, 10);
+                    const idx = all.findIndex(x => x.id === data.id);
+                    if (idx !== -1) all[idx] = data;
+                    showToast('Mess updated.', 'success');
+                } else {
+                    all.unshift(data);
+                    showToast('Mess created.', 'success');
+                }
+                saveMess(all);
+                applyFilters();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addMessModal'));
+                modal.hide();
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
